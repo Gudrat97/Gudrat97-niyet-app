@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Niyet</title>
+<meta name="description" content="Медитации, аффирмации и сублиминалы с поющими чашами">
+<meta name="theme-color" content="#0F0B1C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Niyet">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a night-temple app. Dark indigo ground, gold leaf accents, one phone-width column, fixed bottom tab bar, full-screen layers for splash, player and sheets.
+   Deliberately single (dark) theme. */
+:root{
+  --bg:#0F0B1C; --bg-glow:#2A1F4F; --surface:#1A1430; --surface-2:#221A3E; --ink:#F4ECDD; --muted:#A99FBD; --line:#30285A;
+  --gold:#D9B66F; --gold-deep:#A9853F; --gold-ink:#1A1226; --rose:#D79AAE; --danger:#F08A8A;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:radial-gradient(1100px 620px at 50% -12%, var(--bg-glow) 0%, transparent 62%), var(--bg);background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:600px;margin:0 auto;padding-block:18px 110px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:.04em;line-height:1}
+.hright{display:flex;align-items:center;gap:8px}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.langs button{border:0;background:none;color:var(--muted);font:600 12px var(--body);letter-spacing:.08em;padding:6px 11px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+.avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-deep);background:var(--surface-2);color:var(--gold);font:700 14px var(--body);cursor:pointer}
+
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:40px}
+h2{font-size:30px}
+h3{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:10px 0 0}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:12px}
+.ornament{display:flex;align-items:center;gap:10px;color:var(--gold-deep)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-deep),transparent)}
+.ornament i{width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--gold);display:block}
+
+button{font-family:var(--body)}
+.primary{background:linear-gradient(180deg,#E6C887,var(--gold) 55%,#C59E55);color:var(--gold-ink);border:0;border-radius:14px;padding:13px 20px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 24px rgba(217,182,111,.18)}
+.primary:disabled{opacity:.5;cursor:default}
+.primary.wide{width:100%}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.ghost.wide{width:100%}
+.ghost:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--gold);font-weight:600;font-size:14px;cursor:pointer;padding:4px 0}
+.link.danger{color:var(--danger)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label.file:focus-within,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=text],input[type=tel],input[type=date],textarea,select{width:100%;font:15px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{resize:vertical;min-height:90px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.status{font-size:13px;color:var(--rose);min-height:1.2em}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(800px 500px at 50% 40%,#2A1F4F,var(--bg) 70%);background-color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:132px;height:132px}
+#splash .word{font-family:var(--display);font-size:56px;font-weight:600;letter-spacing:.3em;margin-right:-.3em;opacity:0;animation:word 1.4s .9s ease forwards}
+#splash .tag{color:var(--muted);font-size:14px;letter-spacing:.06em;opacity:0;animation:fade 1s 1.6s ease forwards}
+.draw{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.6s ease forwards}
+.petal{opacity:0;transform-origin:32px 46px;animation:petal 1s ease forwards}
+.p1{animation-delay:.5s}.p2{animation-delay:.7s}.p3{animation-delay:.9s}
+.spark{opacity:0;animation:fade .8s 1.3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes petal{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes word{from{opacity:0;letter-spacing:.6em}to{opacity:1;letter-spacing:.3em}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.draw,.petal,.spark,#splash .word,#splash .tag{animation:none;opacity:1;stroke-dashoffset:0}}
+
+/* auth / welcome */
+.hero-mark{display:flex;justify-content:center;padding-top:12px}
+.hero-mark svg{width:96px;height:96px;filter:drop-shadow(0 0 30px rgba(217,182,111,.25))}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px;font-weight:600;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--gold);background:var(--surface-2);color:var(--gold)}
+.note{font-size:12.5px;color:var(--muted)}
+
+/* quiz */
+.progress{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold));transition:width .35s}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 16px;font-weight:600;font-size:15px;cursor:pointer;transition:border-color .2s,background .2s}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--surface-2)}
+.opt .mk{width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:12px;color:var(--gold-ink)}
+.opt.multi .mk{border-radius:6px}
+.opt[aria-pressed="true"] .mk{background:var(--gold);border-color:var(--gold)}
+.gen{display:flex;flex-direction:column;align-items:center;gap:22px;padding-block:50px;text-align:center}
+
+/* today */
+.card{background:linear-gradient(160deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.card.gold{border-color:rgba(217,182,111,.45)}
+.card blockquote{margin:0;font-family:var(--display);font-style:italic;font-weight:500;font-size:30px;line-height:1.2;text-wrap:balance}
+.label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.streak{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}
+.dots{display:flex;gap:6px}
+.dots span{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:var(--muted)}
+.dots span.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.summary{font-family:var(--display);font-size:20px;line-height:1.35;color:var(--ink)}
+ul.affs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.affs li{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+ul.affs li span{flex:1;min-width:0;font-family:var(--display);font-size:20px;line-height:1.25}
+.icon{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:13px;display:grid;place-items:center}
+.icon.on{color:var(--rose);border-color:var(--rose)}
+.moods{display:flex;gap:8px;align-items:flex-end;height:64px}
+.moods div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.moods i{display:block;width:26px;border-radius:6px;background:linear-gradient(180deg,var(--gold),var(--gold-deep))}
+.moods i.none{background:var(--line);height:6px}
+.trialbar{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(217,182,111,.35);background:rgba(217,182,111,.07);border-radius:14px;padding:10px 14px;font-size:13px}
+
+/* sessions */
+.sessions{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sess{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sess.rec{border-color:rgba(217,182,111,.5);background:linear-gradient(160deg,var(--surface-2),var(--surface))}
+.sess .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kind{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sess b{font-family:var(--display);font-size:24px;line-height:1.15;font-weight:600}
+.sess .meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sess .primary{align-self:flex-start;margin-top:4px;padding:10px 16px;font-size:14px}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.chip small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.lock{font-size:12px}
+
+/* coach */
+.chat{display:flex;flex-direction:column;gap:10px;min-height:100px}
+.msg{max-width:88%;padding:12px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--gold);color:var(--gold-ink);border-bottom-right-radius:5px}
+.msg.assistant{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
+.composer{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{min-height:50px;flex:1;min-width:0}
+
+/* journal */
+.reflect{background:var(--surface);border-left:2px solid var(--gold);padding:12px 14px;border-radius:0 12px 12px 0;white-space:pre-wrap;font-family:var(--display);font-size:18px}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+ul.list li{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line)}
+ul.list li .txt{flex:1;min-width:0;white-space:pre-wrap}
+ul.list li .meta{font-size:12px;color:var(--muted)}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;max-width:100%;background:var(--surface-2);display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cap{position:relative;padding:10px 12px;background:linear-gradient(transparent,rgba(10,6,20,.85));color:#FBF4E8;display:flex;flex-direction:column;gap:4px}
+.tile .cap b{font-family:var(--display);font-size:21px;line-height:1.1;font-weight:600}
+.tile .cap em{font-size:12.5px;line-height:1.35}
+.tile .tools{position:absolute;top:8px;right:8px;left:8px;display:flex;justify-content:space-between;gap:6px}
+.tile .tools button{background:rgba(10,6,20,.6);color:#FBF4E8;border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F2D79A;border:1px solid currentColor;border-radius:999px;padding:1px 7px;align-self:flex-start}
+.ex1{background:linear-gradient(160deg,#1D3F5C,#4F86A0 60%,#C9B98E)}
+.ex2{background:linear-gradient(160deg,#3B2318,#8A5A3B 55%,#D4AF85)}
+.ex3{background:linear-gradient(160deg,#1E3A2B,#55876A 60%,#C4D6A8)}
+.add{display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:16px;padding:14px}
+label.file{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:600;font-size:13px;cursor:pointer;background:var(--surface)}
+label.file input{position:absolute;opacity:0;width:1px;height:1px}
+.preview{width:56px;height:56px;border-radius:10px;object-fit:cover}
+
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(15,11,28,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(8px, env(safe-area-inset-left, 0px));padding-right:max(8px, env(safe-area-inset-right, 0px))}
+nav.tabs .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tabs button{border:0;background:none;color:var(--muted);padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px var(--body);cursor:pointer}
+nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-selected="true"]{color:var(--gold)}
+
+/* layers */
+.layer{position:fixed;inset:0;z-index:30;background:rgba(8,5,16,.82);backdrop-filter:blur(6px);overflow-y:auto;
+  padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.sheet{max-width:520px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.sheet .top{display:flex;justify-content:space-between;align-items:center}
+.benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.benefits li{display:flex;gap:10px;align-items:flex-start}
+.benefits li::before{content:"";width:8px;height:8px;margin-top:7px;flex:none;transform:rotate(45deg);background:var(--gold)}
+.price{border:1px solid rgba(217,182,111,.5);border-radius:18px;padding:16px;background:linear-gradient(160deg,var(--surface-2),var(--surface));display:flex;flex-direction:column;gap:4px}
+.price b{font-family:var(--display);font-size:28px;color:var(--gold)}
+.method{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.method[aria-disabled="true"]{opacity:.6}
+.method .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.method ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--gold);font-weight:700;user-select:all}
+.badge{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 8px;color:var(--gold)}
+
+/* player */
+#player{background:radial-gradient(700px 500px at 50% 35%,#2A1F4F,#0A0714 75%);background-color:#0A0714;backdrop-filter:none}
+.pl{max-width:460px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;min-height:100%;justify-content:center}
+.pl .meta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F6DDA0,#C99A4A 45%,#6B3E7A 85%);transform:scale(.62);box-shadow:0 0 80px rgba(217,182,111,.3)}
+.run .orb{animation:breathe 8s ease-in-out infinite}
+.paused .orb{animation-play-state:paused}
+@keyframes breathe{0%,100%{transform:scale(.62)}50%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.run .orb{animation:none;transform:scale(.8)}}
+.phase{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);min-height:1.2em}
+.line{font-family:var(--display);font-style:italic;font-size:28px;line-height:1.25;min-height:3.8em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.line.sub{opacity:.45;font-size:22px}
+.timer{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums}
+.sliders{width:100%;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;font-size:13px;text-align:left;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px}
+.adm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.adm-stats div{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:2px;min-width:0}
+.adm-stats .wide{grid-column:1/-1;border-color:rgba(217,182,111,.45)}
+.adm-stats b{font-family:var(--display);font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.adm-stats span{font-size:11px;color:var(--muted)}
+@media (max-width:420px){.adm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ul.adm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.adm-list li{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.st-pending{color:var(--rose)}.st-active{color:#8FD3A8}.st-rejected,.st-expired{color:var(--danger)}.st-trial,.st-none{color:var(--muted)}
+</style>
+
+<div id="splash" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand" id="brand"></div>
+    <div class="hright">
+      <div class="langs" role="group" aria-label="Language"><button id="l-ru" data-l="ru">RU</button><button id="l-tr" data-l="tr">TR</button></div>
+      <button class="ghost" id="adminBtn" hidden style="padding:7px 10px;font-size:12px">Admin</button>
+      <button class="avatar" id="avatar" hidden></button>
+    </div>
+  </header>
+  <main id="main" class="stack" style="gap:18px"></main>
+  <footer id="foot"></footer>
+</div>
+
+<nav class="tabs" id="tabs" hidden><div class="in" id="tabsIn"></div></nav>
+<div class="layer" id="layer" hidden></div>
+<div class="layer" id="player" hidden>
+  <div class="pl">
+    <span class="kind" id="plKind"></span>
+    <h2 id="plTitle"></h2>
+    <span class="meta" id="plMeta"></span>
+    <div class="orb" aria-hidden="true"></div>
+    <div class="phase" id="plPhase"></div>
+    <div class="line" id="plLine" aria-live="polite"></div>
+    <div class="timer" id="plTimer">0:00</div>
+    <div class="sliders">
+      <label for="volSound" id="volSoundL"></label><input type="range" id="volSound" min="0" max="1" step="0.05" value="0.75">
+      <label for="volVoice" id="volVoiceL"></label><input type="range" id="volVoice" min="0" max="1" step="0.05" value="0.9">
+    </div>
+    <div class="row" style="justify-content:center"><button class="primary" id="plPause"></button><button class="ghost" id="plStop"></button></div>
+    <p class="hint" id="plHint"></p>
+  </div>
+</div>
+
+<script>
+/* ---------- CONFIG ---------- */
+const TMCELL_NUMBER = "+993 XX XX XX XX";   // replace with the real TMCELL number
+const TRIAL_DAYS = 3, PRICE_USD = 10, PRICE_TMT = 200;
+
+/* ---------- LOGO ---------- */
+function logo(id,anim){return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DDA4"/><stop offset=".55" stop-color="#D9B66F"/><stop offset="1" stop-color="#9C7A3C"/></linearGradient></defs>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#${id})" stroke-width="1.6" class="${anim?"draw":""}"/>
+  <path class="${anim?"petal p2":""}" d="M32 14C39 24 39 36 32 46C25 36 25 24 32 14Z" fill="url(#${id})"/>
+  <path class="${anim?"petal p1":""}" d="M32 46C21 45 14 37 12 28C21 28 29 35 32 46Z" fill="url(#${id})" opacity=".75"/>
+  <path class="${anim?"petal p3":""}" d="M32 46C43 45 50 37 52 28C43 28 35 35 32 46Z" fill="url(#${id})" opacity=".75"/>
+  <path class="${anim?"spark":""}" d="M19 51Q32 57 45 51" fill="none" stroke="url(#${id})" stroke-width="1.6" stroke-linecap="round"/>
+  <circle class="${anim?"spark":""}" cx="32" cy="9" r="1.8" fill="url(#${id})"/></svg>`}
+
+/* ---------- TEXT ---------- */
+const T={
+ru:{tagline:"Медитации и аффирмации, созданные для вас",lang:"Russian",
+  tabs:{today:"Сегодня",practice:"Практики",coach:"Коуч",journal:"Дневник",board:"Мечты"},
+  welcomeH:"Ваше намерение начинается здесь",welcomeP:"Личные медитации, сублиминалы на мягких частотах с поющими чашами и ИИ-коуч, который понимает именно вас.",
+  signup:"Создать профиль",login:"Войти",noProfile:"На этом устройстве пока нет профиля. Создайте новый.",loginH:"С возвращением",continueAs:n=>`Продолжить как ${n}`,deviceNote:"В прототипе профиль хранится на этом устройстве. В приложении вход будет по номеру телефона с SMS-кодом.",
+  signupH:"Создание профиля",signupP:"Эти данные помогут ИИ обращаться к вам правильно и подбирать практики.",
+  f:{name:"Имя",contact:"Телефон или e-mail",birth:"Дата рождения",gender:"Пол",city:"Город"},genders:{f:"Женский",m:"Мужской",x:"Не указывать"},needName:"Укажите имя.",cont:"Продолжить",back:"Назад",
+  introH:"Расскажите о себе",introP:"20 вопросов, около 4 минут. Чем лучше ИИ знает вас, тем точнее будут ваши медитации и аффирмации.",begin:"Начать",
+  next:"Далее",finish:"Создать мой план",pickOne:"Выберите ответ.",upTo3:"Выберите до 3",optional:"Можно пропустить",
+  sec:{about:"О вас",life:"Жизнь сейчас",wishes:"Желания",heart:"Сердце",practice:"Практика"},
+  q:{occupation:"Чем вы занимаетесь?",relation:"Ваше семейное положение?",mood:"Как вы себя чувствуете в последнее время?",stress:"Насколько высок ваш уровень стресса?",sleep:"Как вы спите?",obstacle:"Что вам больше всего мешает?",
+     goals:"Что вы хотите изменить в жизни?",goalDetail:"Опишите главную цель конкретно: что и к какому сроку?",dream:"Опишите жизнь мечты в нескольких предложениях.",
+     feel:"Какое чувство вы хотите испытывать чаще?",values:"Что для вас важнее всего?",fears:"Чего вы боитесь больше всего?",spirit:"Как вы относитесь к духовным практикам?",grateful:"За что вы уже благодарны в жизни?",
+     style:"Какие аффирмации вам ближе?",voice:"Какой голос вам приятнее?",time:"Когда вам удобнее заниматься?",length:"Сколько длится одна практика?",sound:"Какое звучание вам ближе?",exp:"Есть ли у вас опыт медитации?"},
+  ph:{goalDetail:"Например: открыть кофейню до лета 2027 года",dream:"Например: у меня своя кофейня, я отдыхаю с семьёй у моря, я уверен(а) в себе…",grateful:"Например: здоровье родителей, дети, любимая работа"},
+  o:{occupation:{study:"Учусь",job:"Работаю по найму",biz:"Свой бизнес",home:"Дома с детьми",search:"Ищу работу",retired:"На пенсии"},
+     relation:{single:"Свободен(на)",dating:"В отношениях",married:"В браке",complicated:"Всё сложно"},
+     mood:{1:"Очень тяжело",2:"Тяжело",3:"Нормально",4:"Хорошо",5:"Отлично"},
+     stress:{1:"Очень низкий",2:"Низкий",3:"Средний",4:"Высокий",5:"Очень высокий"},
+     sleep:{good:"Хорошо",ok:"Нормально",hard:"Долго не могу уснуть",wake:"Часто просыпаюсь"},
+     obstacle:{doubt:"Сомнения в себе",fear:"Страх",delay:"Откладываю на потом",stress:"Стресс и усталость",past:"Прошлые обиды",time:"Нехватка времени"},
+     feel:{peace:"Покой",energy:"Энергия",joy:"Радость",confidence:"Уверенность",love:"Любовь"},
+     values:{family:"Семья",freedom:"Свобода",money:"Достаток",health:"Здоровье",faith:"Вера",creativity:"Творчество",respect:"Признание",love:"Любовь"},
+     fears:{fail:"Неудачи",judge:"Осуждения",alone:"Одиночества",poor:"Нехватки денег",change:"Перемен",ill:"Болезни"},
+     spirit:{loa:"Верю в закон притяжения",curious:"Интересно, но есть сомнения",faith:"Для меня важна вера",science:"Мне ближе научный подход"},
+     style:{soft:"Мягкие и нежные",strong:"Сильные и уверенные",calm:"Спокойные и практичные"},
+     voice:{female:"Женский",male:"Мужской",any:"Без разницы"},
+     time:{morning:"Утром",day:"Днём",evening:"Вечером",night:"Перед сном"},
+     sound:{bowls:"Поющие чаши",bells:"Храмовые колокольчики",rain:"Дождь",ocean:"Море",quiet:"Тишина и голос"},
+     exp:{none:"Нет, впервые",some:"Немного",regular:"Занимаюсь регулярно"}},
+  mins:n=>n==3?"3 минуты":`${n} минут`,minShort:"мин",hz:"Гц",
+  genning:"Создаём ваш личный план…",genSub:"ИИ изучает ваши ответы и подбирает практики",planOff:"ИИ недоступен, поэтому план собран автоматически по вашим ответам.",regen:"Пересоздать план на этом языке",retake:"Пройти опрос заново",
+  hello:n=>`Здравствуйте, ${n}`,todayLabel:"Аффирмация дня",mark:"Я прочитал(а) сегодня",marked:"Отмечено",streak:n=>`${n} дн. подряд`,listen:"Слушать",
+  rec:"Рекомендуем сейчас",myAffs:"Ваши аффирмации",moreAffs:"Ещё аффирмации от ИИ",moodWeek:"Настроение за 7 дней",fav:"В избранное",
+  yourSess:"Ваши практики",start:"Начать",newSessH:"Новая практика от ИИ",newSessPh:"Например: успокоиться перед важной встречей",create:"Создать",
+  freqH:"Библиотека частот",disclaimer:"Частоты и сублиминалы нужны для расслабления и не заменяют лечение.",
+  kinds:{guided:"Медитация с голосом",subliminal:"Сублиминал",sound:"Звуковая медитация"},
+  beats:{delta:"дельта · сон",theta:"тета · глубокий покой",alpha:"альфа · спокойствие",beta:"бета · фокус",none:""},
+  textures:{bowls:"поющие чаши",bells:"колокольчики",rain:"дождь",ocean:"море",quiet:"тишина"},
+  freqNames:{396:"освобождение от страха",417:"перемены",432:"естественное спокойствие",528:"любовь и обновление",639:"гармония в отношениях",741:"очищение",852:"интуиция"},
+  preparing:"Готовлю медитацию…",pause:"Пауза",resume:"Продолжить",stop:"Завершить",close:"Закрыть",volSound:"Звук",volVoice:"Голос",
+  inhale:"Вдох",exhale:"Выдох",headphones:"Наденьте наушники: так бинауральный ритм работает лучше.",subHint:"Аффирмации звучат тихо под чашами.",
+  done:"Практика завершена. Как вы себя чувствуете?",toJournal:"Записать в дневник",noVoice:"На этом устройстве нет голоса, фразы показываются на экране.",
+  coachH:"Ваш личный коуч",coachP:"Спросите о целях, страхах, мотивации или практиках. Коуч знает ваши ответы из опроса.",coachPh:"Напишите вопрос…",send:"Отправить",clear:"Очистить диалог",
+  coachChips:["Что мне сделать сегодня?","Как справиться со страхом?","Дай мне новую аффирмацию"],thinking:"Думаю…",
+  jModes:{grat:"Благодарность",script:"Скриптинг",free:"Свободная запись"},jAsk:{grat:"За что вы благодарны сегодня?",script:"Опишите день, когда мечта уже сбылась.",free:"Что у вас на душе?"},
+  jPh:{grat:"Например: звонок мамы, солнечный день, поддержка друга",script:"Например: Я просыпаюсь в своей новой квартире…",free:""},
+  moodQ:"Ваше настроение",jSave:"Сохранить запись",jAi:"Отклик ИИ",
+  boardHint:"Добавьте фото своих мечтаний. ИИ напишет аффирмацию к каждой мечте.",boardFile:"Выбрать фото",boardCap:"Опишите мечту…",boardAdd:"Добавить на карту",boardAi:"Аффирмация",needCap:"Опишите мечту.",full:"Не хватает места. Удалите несколько фото.",
+  aiOff:"ИИ сейчас недоступен.",err:"Не получилось. Попробуйте ещё раз.",busy:"Слишком много запросов. Подождите немного.",empty:"Сначала напишите что-нибудь.",
+  example:"Пример",del:"Удалить",foot:"Прототип Niyet",
+  pwH:"Откройте Niyet полностью",pwBenefits:["Медитации, написанные ИИ лично для вас","Сублиминалы на мягких частотах с поющими чашами","Коуч с ИИ без ограничений","Дневник с откликами ИИ и карта желаний","Новые практики под любую ситуацию"],
+  trialCard:`${TRIAL_DAYS} дня бесплатно`,trialThen:`затем $${PRICE_USD} в месяц или ${PRICE_TMT} манат`,startTrial:`Начать ${TRIAL_DAYS} дня бесплатно`,payNow:"Оплатить подписку",later:"Позже",cancelNote:"Отменить можно в любой момент.",
+  methodH:"Способ оплаты",card:`Банковская карта · $${PRICE_USD} / месяц`,cardNote:"Оплата картой появится в мобильном приложении через Google Play и App Store.",soon:"Скоро",
+  tmcell:`TMCELL · ${PRICE_TMT} манат / месяц`,tmSteps:[n=>`Переведите ${PRICE_TMT} манат на номер ${n}`,c=>`В комментарии к переводу укажите код ${c}`,()=>"Нажмите «Я оплатил(а)» и введите номер, с которого был перевод"],
+  payerL:"Номер, с которого был перевод",payerPh:"+993 6_ __ __ __",paid:"Я оплатил(а)",needPayer:"Введите номер, с которого был перевод.",
+  pendingMsg:"Заявка сохранена. Мы проверим оплату в течение 24 часов, доступ уже открыт.",demoNote:"Прототип: номер TMCELL ещё не указан, оплата не проверяется.",
+  lockedH:"Пробный период закончился",lockedP:"Оформите подписку, чтобы продолжить практики и пользоваться ИИ.",
+  stTrial:d=>`Пробный период: осталось ${d} дн.`,stPending:"Оплата на проверке",stActive:d=>`Подписка активна до ${d}`,stNone:"Подписка не активна",
+  profH:"Профиль",subH:"Подписка",manage:"Управлять подпиской",voiceH:"Голос",voiceAuto:"Лучший голос автоматически",rate:"Скорость речи",test:"Прослушать",
+  testText:"Сделайте глубокий вдох… и медленный выдох. Вы здесь, и вы в безопасности.",
+  voiceNote:"Голос зависит от устройства. Самые живые голоса есть в браузере Edge (Microsoft Natural), в Chrome (Google) и на iPhone (улучшенные голоса в настройках). В мобильном приложении будет записанный голос диктора.",
+  logout:"Выйти",delProfile:"Удалить профиль и данные",confirmDel:"Нажмите ещё раз, чтобы удалить всё",langH:"Язык",
+  fb:{sMorning:"Намерение дня",pMorning:"Начните день с ваших аффирмаций под поющие чаши.",sSub:g=>`Сублиминал: ${g}`,pSub:"Аффирмации тихо звучат под частотой и чашами.",
+      sSleep:"Глубокий сон",pSleep:"Дельта-ритм, мягкие колокола и тихие аффирмации перед сном.",sCalm:"Храм тишины",pCalm:"432 Гц, поющие чаши и спокойное дыхание.",
+      summary:(n,g,l)=>`${n}, ваши главные сферы сейчас: ${g}. Занимайтесь по ${l} минут в день, слушайте свои аффирмации и записывайте мысли в дневник.`,
+      g1:"Сядьте удобно и мягко закройте глаза.",g2:"Медленно вдохните носом… и медленно выдохните.",g3:"Повторяйте каждую фразу про себя.",gEnd:"Медленно откройте глаза. Сохраните это чувство на весь день."}},
+tr:{tagline:"Size özel meditasyonlar ve olumlamalar",lang:"Turkish",
+  tabs:{today:"Bugün",practice:"Pratikler",coach:"Koç",journal:"Günlük",board:"Hayaller"},
+  welcomeH:"Niyetiniz burada başlıyor",welcomeP:"Kişisel meditasyonlar, Tibet çanaklı yumuşak frekanslarda subliminaller ve sizi gerçekten anlayan bir yapay zekâ koçu.",
+  signup:"Profil oluştur",login:"Giriş yap",noProfile:"Bu cihazda henüz profil yok. Yeni bir tane oluşturun.",loginH:"Tekrar hoş geldiniz",continueAs:n=>`${n} olarak devam et`,deviceNote:"Prototipte profil bu cihazda saklanır. Uygulamada giriş, telefon numarası ve SMS koduyla olacak.",
+  signupH:"Profil oluşturma",signupP:"Bu bilgiler yapay zekânın size doğru hitap etmesine ve pratikleri seçmesine yardımcı olur.",
+  f:{name:"Adınız",contact:"Telefon veya e-posta",birth:"Doğum tarihi",gender:"Cinsiyet",city:"Şehir"},genders:{f:"Kadın",m:"Erkek",x:"Belirtmek istemiyorum"},needName:"Adınızı yazın.",cont:"Devam et",back:"Geri",
+  introH:"Bize kendinizden bahsedin",introP:"20 soru, yaklaşık 4 dakika. Yapay zekâ sizi ne kadar iyi tanırsa meditasyonlarınız ve olumlamalarınız o kadar isabetli olur.",begin:"Başla",
+  next:"İleri",finish:"Planımı oluştur",pickOne:"Bir cevap seçin.",upTo3:"En fazla 3 seçin",optional:"Atlayabilirsiniz",
+  sec:{about:"Hakkınızda",life:"Şu anki hayatınız",wishes:"İstekler",heart:"Kalp",practice:"Pratik"},
+  q:{occupation:"Ne iş yapıyorsunuz?",relation:"Medeni durumunuz nedir?",mood:"Son zamanlarda kendinizi nasıl hissediyorsunuz?",stress:"Stres seviyeniz ne kadar yüksek?",sleep:"Uykunuz nasıl?",obstacle:"Size en çok ne engel oluyor?",
+     goals:"Hayatınızda neyin değişmesini istiyorsunuz?",goalDetail:"Ana hedefinizi somut yazın: ne ve ne zamana kadar?",dream:"Hayalinizdeki hayatı birkaç cümleyle anlatın.",
+     feel:"Hangi duyguyu daha sık yaşamak istiyorsunuz?",values:"Sizin için en önemli olan nedir?",fears:"En çok neden korkuyorsunuz?",spirit:"Manevi pratiklere bakışınız nasıl?",grateful:"Hayatınızda şimdiden neye minnettarsınız?",
+     style:"Hangi olumlamalar size daha yakın?",voice:"Hangi ses size daha hoş gelir?",time:"Ne zaman pratik yapmak size uygun?",length:"Bir pratik ne kadar sürsün?",sound:"Hangi ses dünyası size yakın?",exp:"Meditasyon deneyiminiz var mı?"},
+  ph:{goalDetail:"Örnek: 2027 yazına kadar kafemi açmak",dream:"Örnek: kendi kafem var, ailemle deniz kenarında tatil yapıyorum, kendime güveniyorum…",grateful:"Örnek: ailemin sağlığı, çocuklarım, sevdiğim işim"},
+  o:{occupation:{study:"Öğrenciyim",job:"Bir yerde çalışıyorum",biz:"Kendi işim var",home:"Evde çocuklarla",search:"İş arıyorum",retired:"Emekliyim"},
+     relation:{single:"Bekârım",dating:"İlişkim var",married:"Evliyim",complicated:"Karmaşık"},
+     mood:{1:"Çok zor",2:"Zor",3:"İdare eder",4:"İyi",5:"Harika"},
+     stress:{1:"Çok düşük",2:"Düşük",3:"Orta",4:"Yüksek",5:"Çok yüksek"},
+     sleep:{good:"İyi",ok:"Normal",hard:"Zor uykuya dalıyorum",wake:"Sık uyanıyorum"},
+     obstacle:{doubt:"Kendime şüphe",fear:"Korku",delay:"Erteleme",stress:"Stres ve yorgunluk",past:"Geçmişin yükü",time:"Zaman eksikliği"},
+     feel:{peace:"Huzur",energy:"Enerji",joy:"Neşe",confidence:"Güven",love:"Sevgi"},
+     values:{family:"Aile",freedom:"Özgürlük",money:"Bolluk",health:"Sağlık",faith:"İnanç",creativity:"Yaratıcılık",respect:"Takdir",love:"Sevgi"},
+     fears:{fail:"Başarısızlık",judge:"Yargılanmak",alone:"Yalnızlık",poor:"Parasızlık",change:"Değişim",ill:"Hastalık"},
+     spirit:{loa:"Çekim yasasına inanıyorum",curious:"İlgimi çekiyor ama şüphelerim var",faith:"İnancım benim için önemli",science:"Bilimsel yaklaşımı tercih ederim"},
+     style:{soft:"Yumuşak ve şefkatli",strong:"Güçlü ve kararlı",calm:"Sakin ve pratik"},
+     voice:{female:"Kadın sesi",male:"Erkek sesi",any:"Fark etmez"},
+     time:{morning:"Sabah",day:"Gündüz",evening:"Akşam",night:"Uyumadan önce"},
+     sound:{bowls:"Tibet çanakları",bells:"Tapınak çanları",rain:"Yağmur",ocean:"Deniz",quiet:"Sessizlik ve ses"},
+     exp:{none:"Hayır, ilk kez",some:"Biraz",regular:"Düzenli yapıyorum"}},
+  mins:n=>`${n} dakika`,minShort:"dk",hz:"Hz",
+  genning:"Kişisel planınız hazırlanıyor…",genSub:"Yapay zekâ cevaplarınızı inceliyor ve pratikleri seçiyor",planOff:"Yapay zekâ kullanılamıyor, plan cevaplarınıza göre otomatik hazırlandı.",regen:"Planı bu dilde yeniden oluştur",retake:"Anketi yeniden yap",
+  hello:n=>`Merhaba, ${n}`,todayLabel:"Günün olumlaması",mark:"Bugün okudum",marked:"İşaretlendi",streak:n=>`${n} gün üst üste`,listen:"Dinle",
+  rec:"Şimdi önerilen",myAffs:"Olumlamalarınız",moreAffs:"Yapay zekâdan yeni olumlamalar",moodWeek:"Son 7 günün ruh hali",fav:"Favorilere ekle",
+  yourSess:"Pratikleriniz",start:"Başla",newSessH:"Yapay zekâdan yeni pratik",newSessPh:"Örnek: önemli bir görüşmeden önce sakinleşmek",create:"Oluştur",
+  freqH:"Frekans kütüphanesi",disclaimer:"Frekanslar ve subliminaller rahatlama içindir, tedavinin yerini tutmaz.",
+  kinds:{guided:"Rehberli meditasyon",subliminal:"Subliminal",sound:"Ses meditasyonu"},
+  beats:{delta:"delta · uyku",theta:"teta · derin huzur",alpha:"alfa · sakinlik",beta:"beta · odak",none:""},
+  textures:{bowls:"Tibet çanakları",bells:"tapınak çanları",rain:"yağmur",ocean:"deniz",quiet:"sessizlik"},
+  freqNames:{396:"korkudan arınma",417:"değişim",432:"doğal huzur",528:"sevgi ve yenilenme",639:"ilişkilerde uyum",741:"arınma",852:"sezgi"},
+  preparing:"Meditasyon hazırlanıyor…",pause:"Duraklat",resume:"Devam et",stop:"Bitir",close:"Kapat",volSound:"Müzik",volVoice:"Ses",
+  inhale:"Nefes al",exhale:"Nefes ver",headphones:"Kulaklık takın: binaural ritim böyle daha iyi çalışır.",subHint:"Olumlamalar çanakların altında kısık sesle çalar.",
+  done:"Pratik tamamlandı. Kendinizi nasıl hissediyorsunuz?",toJournal:"Günlüğe yaz",noVoice:"Bu cihazda ses yok, cümleler ekranda gösterilir.",
+  coachH:"Kişisel koçunuz",coachP:"Hedefler, korkular, motivasyon veya pratikler hakkında sorun. Koç anket cevaplarınızı biliyor.",coachPh:"Sorunuzu yazın…",send:"Gönder",clear:"Sohbeti temizle",
+  coachChips:["Bugün ne yapmalıyım?","Korkuyla nasıl başa çıkarım?","Bana yeni bir olumlama ver"],thinking:"Düşünüyor…",
+  jModes:{grat:"Şükran",script:"Senaryo",free:"Serbest yazı"},jAsk:{grat:"Bugün neye minnettarsınız?",script:"Hayaliniz gerçekleşmiş gibi o günü yazın.",free:"İçinizden ne geçiyor?"},
+  jPh:{grat:"Örnek: annemin telefonu, güneşli bir gün, arkadaşımın desteği",script:"Örnek: Yeni evimde uyanıyorum…",free:""},
+  moodQ:"Ruh haliniz",jSave:"Kaydı kaydet",jAi:"Yapay zekâ yorumu",
+  boardHint:"Hayallerinizin fotoğraflarını ekleyin. Yapay zekâ her hayal için bir olumlama yazar.",boardFile:"Fotoğraf seç",boardCap:"Hayalinizi yazın…",boardAdd:"Panoya ekle",boardAi:"Olumlama",needCap:"Hayalinizi yazın.",full:"Yer yetersiz. Birkaç fotoğrafı silin.",
+  aiOff:"Yapay zekâ şu anda kullanılamıyor.",err:"Bir şeyler ters gitti. Tekrar deneyin.",busy:"Çok fazla istek. Biraz bekleyin.",empty:"Önce bir şey yazın.",
+  example:"Örnek",del:"Sil",foot:"Niyet prototipi",
+  pwH:"Niyet'in tamamını açın",pwBenefits:["Yapay zekânın size özel yazdığı meditasyonlar","Tibet çanaklı yumuşak frekanslarda subliminaller","Sınırsız yapay zekâ koçu","Yapay zekâ yorumlu günlük ve hayal panosu","Her duruma uygun yeni pratikler"],
+  trialCard:`${TRIAL_DAYS} gün ücretsiz`,trialThen:`sonra aylık ${PRICE_USD} $ veya ${PRICE_TMT} manat`,startTrial:`${TRIAL_DAYS} günlük ücretsiz denemeyi başlat`,payNow:"Aboneliği öde",later:"Daha sonra",cancelNote:"İstediğiniz zaman iptal edebilirsiniz.",
+  methodH:"Ödeme yöntemi",card:`Banka kartı · aylık ${PRICE_USD} $`,cardNote:"Kartla ödeme mobil uygulamada Google Play ve App Store üzerinden olacak.",soon:"Yakında",
+  tmcell:`TMCELL · aylık ${PRICE_TMT} manat`,tmSteps:[n=>`${n} numarasına ${PRICE_TMT} manat gönderin`,c=>`Transfer açıklamasına ${c} kodunu yazın`,()=>"«Ödedim» düğmesine basın ve ödemeyi yaptığınız numarayı girin"],
+  payerL:"Ödemeyi yaptığınız numara",payerPh:"+993 6_ __ __ __",paid:"Ödedim",needPayer:"Ödemeyi yaptığınız numarayı girin.",
+  pendingMsg:"Talebiniz kaydedildi. Ödemeyi 24 saat içinde kontrol edeceğiz, erişiminiz açık.",demoNote:"Prototip: TMCELL numarası henüz eklenmedi, ödeme kontrol edilmiyor.",
+  lockedH:"Deneme süresi bitti",lockedP:"Pratiklere ve yapay zekâya devam etmek için abone olun.",
+  stTrial:d=>`Deneme süresi: ${d} gün kaldı`,stPending:"Ödeme kontrol ediliyor",stActive:d=>`Abonelik ${d} tarihine kadar aktif`,stNone:"Abonelik aktif değil",
+  profH:"Profil",subH:"Abonelik",manage:"Aboneliği yönet",voiceH:"Ses",voiceAuto:"En iyi ses otomatik",rate:"Konuşma hızı",test:"Dinle",
+  testText:"Derin bir nefes alın… ve yavaşça verin. Buradasınız ve güvendesiniz.",
+  voiceNote:"Ses cihaza bağlıdır. En doğal sesler Edge tarayıcısında (Microsoft Natural), Chrome'da (Google) ve iPhone'da (ayarlardaki gelişmiş sesler) bulunur. Mobil uygulamada kayıtlı spiker sesi olacak.",
+  logout:"Çıkış yap",delProfile:"Profili ve verileri sil",confirmDel:"Her şeyi silmek için tekrar basın",langH:"Dil",
+  fb:{sMorning:"Günün niyeti",pMorning:"Güne Tibet çanakları eşliğinde olumlamalarınızla başlayın.",sSub:g=>`Subliminal: ${g}`,pSub:"Olumlamalar frekans ve çanakların altında kısık sesle çalar.",
+      sSleep:"Derin uyku",pSleep:"Uyumadan önce delta ritmi, yumuşak çanlar ve sessiz olumlamalar.",sCalm:"Sessizlik tapınağı",pCalm:"432 Hz, Tibet çanakları ve sakin nefes.",
+      summary:(n,g,l)=>`${n}, şu anki ana alanlarınız: ${g}. Her gün ${l} dakika pratik yapın, olumlamalarınızı dinleyin ve düşüncelerinizi günlüğe yazın.`,
+      g1:"Rahatça oturun ve gözlerinizi yavaşça kapatın.",g2:"Burnunuzdan yavaşça nefes alın… ve yavaşça verin.",g3:"Her cümleyi içinizden tekrarlayın.",gEnd:"Gözlerinizi yavaşça açın. Bu duyguyu gün boyu yanınızda taşıyın."}}
+};
+const GOALS={
+  self:{name:{ru:"Любовь к себе",tr:"Öz sevgi"},freq:528,ru:["Я люблю себя таким(ой), какой(ая) я есть.","Я достоин(на) любви и уважения.","Мой голос важен.","С каждым днём я доверяю себе всё больше."],tr:["Kendimi olduğum gibi seviyorum.","Sevgiyi ve saygıyı hak ediyorum.","Sesim önemli.","Her gün kendime daha çok güveniyorum."]},
+  money:{name:{ru:"Деньги и изобилие",tr:"Para ve bolluk"},freq:417,ru:["Деньги приходят ко мне легко и в изобилии.","Я открыт(а) изобилию.","Мой доход растёт каждый месяц.","Я мудро обращаюсь с деньгами."],tr:["Para bana kolayca ve bolca geliyor.","Bolluğa açığım.","Gelirim her ay artıyor.","Parayı akıllıca yönetiyorum."]},
+  love:{name:{ru:"Любовь и отношения",tr:"Aşk ve ilişkiler"},freq:639,ru:["Я притягиваю любовь и делюсь ею.","Мои отношения тёплые и здоровые.","Меня любят.","Моё сердце открыто новым чувствам."],tr:["Sevgiyi çekiyor ve paylaşıyorum.","İlişkilerim sıcak ve sağlıklı.","Seviliyorum.","Kalbim yeni duygulara açık."]},
+  health:{name:{ru:"Здоровье и тело",tr:"Sağlık ve beden"},freq:528,ru:["Моё тело здоровое и сильное.","Я забочусь о своём теле.","Каждый вдох наполняет меня силой.","Я спокойно сплю и просыпаюсь полным(ой) сил."],tr:["Bedenim sağlıklı ve güçlü.","Bedenime özen gösteriyorum.","Her nefes bana güç veriyor.","Huzurla uyuyor, enerjiyle uyanıyorum."]},
+  career:{name:{ru:"Карьера и успех",tr:"Kariyer ve başarı"},freq:741,ru:["Я достигаю своих целей.","Новые возможности находят меня.","Мой труд приносит хорошие плоды.","Я достоин(на) успеха."],tr:["Hedeflerime ulaşıyorum.","Yeni fırsatlar beni buluyor.","Emeğim güzel sonuçlar veriyor.","Başarıyı hak ediyorum."]},
+  calm:{name:{ru:"Спокойствие",tr:"Huzur, az stres"},freq:432,ru:["Я спокоен(на) и расслаблен(а).","С каждым выдохом напряжение уходит из тела.","Я живу в настоящем моменте.","Я отпускаю то, что не могу изменить."],tr:["Sakin ve huzurluyum.","Her nefeste stres bedenimden çıkıyor.","Şu anda yaşıyorum.","Değiştiremediğim şeyleri bırakıyorum."]},
+  sleep:{name:{ru:"Хороший сон",tr:"İyi uyku"},freq:396,ru:["Моё тело готово к отдыху.","Я легко засыпаю и сплю глубоко.","Тишина ночи успокаивает меня.","Я отпускаю все заботы этого дня."],tr:["Bedenim dinlenmeye hazır.","Kolayca uykuya dalıyor ve derin uyuyorum.","Gecenin sessizliği beni sakinleştiriyor.","Bu günün tüm kaygılarını bırakıyorum."]},
+  confidence:{name:{ru:"Уверенность в себе",tr:"Özgüven"},freq:396,ru:["Я верю в себя.","Я способен(на) на всё, чего хочу.","Моё мнение важно и ценно.","Я не боюсь новых вызовов."],tr:["Kendime inanıyorum.","İstediğim her şeyi yapabilirim.","Fikrim önemli ve değerli.","Yeni zorluklardan korkmuyorum."]}
+};
+const Q=[
+  {id:"occupation",sec:"about",type:"single",opts:["study","job","biz","home","search","retired"]},
+  {id:"relation",sec:"about",type:"single",opts:["single","dating","married","complicated"]},
+  {id:"mood",sec:"life",type:"single",opts:["1","2","3","4","5"]},
+  {id:"stress",sec:"life",type:"single",opts:["1","2","3","4","5"]},
+  {id:"sleep",sec:"life",type:"single",opts:["good","ok","hard","wake"]},
+  {id:"obstacle",sec:"life",type:"single",opts:["doubt","fear","delay","stress","past","time"]},
+  {id:"goals",sec:"wishes",type:"multi",max:3,opts:Object.keys(GOALS)},
+  {id:"goalDetail",sec:"wishes",type:"textarea"},
+  {id:"dream",sec:"wishes",type:"textarea"},
+  {id:"feel",sec:"heart",type:"single",opts:["peace","energy","joy","confidence","love"]},
+  {id:"values",sec:"heart",type:"multi",max:3,opts:["family","freedom","money","health","faith","creativity","respect","love"]},
+  {id:"fears",sec:"heart",type:"multi",max:3,opts:["fail","judge","alone","poor","change","ill"]},
+  {id:"spirit",sec:"heart",type:"single",opts:["loa","curious","faith","science"]},
+  {id:"grateful",sec:"heart",type:"textarea"},
+  {id:"style",sec:"practice",type:"single",opts:["soft","strong","calm"]},
+  {id:"voice",sec:"practice",type:"single",opts:["female","male","any"]},
+  {id:"time",sec:"practice",type:"single",opts:["morning","day","evening","night"]},
+  {id:"length",sec:"practice",type:"single",opts:["3","5","10","20"]},
+  {id:"sound",sec:"practice",type:"single",opts:["bowls","bells","rain","ocean","quiet"]},
+  {id:"exp",sec:"practice",type:"single",opts:["none","some","regular"]}
+];
+const FREQS=[396,417,432,528,639,741,852],BEATS={delta:2.5,theta:6,alpha:10,beta:15,none:0},TEXTURES=["bowls","bells","rain","ocean","quiet"],KINDS=["guided","subliminal","sound"];
+const SEED_BOARD=[
+  {id:"ex1",example:true,cls:"ex1",i18n:{ru:"Отпуск у моря",tr:"Deniz kenarında tatil"}},
+  {id:"ex2",example:true,cls:"ex2",i18n:{ru:"Своя кофейня",tr:"Kendi kafem"}},
+  {id:"ex3",example:true,cls:"ex3",i18n:{ru:"Здоровое, сильное тело",tr:"Sağlıklı, güçlü beden"}}];
+
+/* ---------- STATE ---------- */
+const KEY="niyet-v4";
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+const fresh=()=>({lang:"ru",tab:"today",profile:null,loggedIn:false,quizStep:-1,answers:{},plan:null,sub:{status:"none"},paywallSeen:false,
+  days:[],fav:[],board:SEED_BOARD,journal:[],chat:[],jmode:"grat",voiceName:"",rate:.86,payCode:"NIY-"+Math.random().toString(36).slice(2,8).toUpperCase()});
+let S=rd(KEY)||fresh();
+const $=id=>document.getElementById(id);
+const L=()=>T[S.lang];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dkey=d=>d.toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ui={auth:"welcome",genBusy:false,status:{},busy:{},jMood:3,reflect:"",pendingImg:null,layer:null,splash:true,delArm:false};
+
+/* Russian grammatical gender: "уверен(а)" -> by profile gender */
+const GW={"таким(ой)":["таким","такой"],"какой(ая)":["какой","какая"],"достоин(на)":["достоин","достойна"],"способен(на)":["способен","способна"],"спокоен(на)":["спокоен","спокойна"],"полным(ой)":["полным","полной"],"свободен(на)":["свободен","свободна"]};
+function G(s){if(S.lang!=="ru")return s;const g=S.profile?.gender;if(g!=="f"&&g!=="m")return s;
+  return String(s).replace(/([А-Яа-яЁё]+)\((а|на|ой|ая)\)/g,(w,base,suf)=>{const k=w.toLowerCase();const m=GW[k];let r=m?m[g==="f"?1:0]:(g==="f"?base+suf:base);
+    if(base[0]===base[0].toUpperCase())r=r[0].toUpperCase()+r.slice(1);return r})}
+function age(){const b=S.profile?.birth;if(!b)return null;const d=new Date(b);if(isNaN(d))return null;return Math.floor((Date.now()-d)/31557600000)}
+
+/* ---------- SUBSCRIPTION ---------- */
+function subState(){const s=S.sub,now=Date.now();
+  if(s.status==="active"&&now<s.until)return "active";
+  if(s.status==="pending")return "pending";
+  if(s.status==="rejected")return s.trialStart&&now<s.trialStart+TRIAL_DAYS*864e5?"trial":"expired";
+  if(s.status==="trial"&&now<s.trialStart+TRIAL_DAYS*864e5)return "trial";
+  return s.status==="none"?"none":"expired"}
+const canUse=()=>["active","pending","trial"].includes(subState());
+const trialLeft=()=>Math.max(0,Math.ceil((S.sub.trialStart+TRIAL_DAYS*864e5-Date.now())/864e5));
+function subLine(){const l=L(),st=subState();return st==="trial"?l.stTrial(trialLeft()):st==="pending"?l.stPending:st==="active"?l.stActive(new Date(S.sub.until).toLocaleDateString(S.lang)):l.stNone}
+function gate(){if(canUse())return true;openLayer("paywall");return false}
+
+/* ---------- ADMIN TEXT ---------- */
+Object.assign(T.ru,{adminBtn:"Админ-панель",adminP:"Заявки на оплату, подписки и настройки. Это видите только вы.",
+  stats:{total:"Пользователи",trial:"Пробный",pending:"Ждут проверки",active:"Активные",revenue:"Доход в месяц"},
+  filters:{all:"Все",pending:"Ждут",active:"Активные",trial:"Пробный"},approve:"Подтвердить · 30 дней",extend:"Продлить +30 дней",reject:"Отклонить",
+  noMembers:"Пока нет пользователей. Они появятся здесь, когда кто-то создаст профиль в приложении.",settingsH:"Настройки оплаты",tmLabel:"Номер TMCELL для переводов",
+  save:"Сохранить",saved:"Сохранено",payerS:"Перевод с номера",codeS:"Код",reqS:"Заявка",untilS:"до",
+  noCloud:"Админ-панель работает в опубликованном приложении на claude.ai, когда вы вошли в свой аккаунт.",
+  rejectedMsg:"Оплата не подтверждена. Проверьте номер и код перевода и отправьте заявку ещё раз.",
+  statusNames:{trial:"пробный",pending:"ждёт проверки",active:"активна",expired:"закончилась",none:"нет подписки",rejected:"отклонена"},
+  loadSlow:"Данные пока не загрузились. Проверьте интернет.",saveErr:"Не удалось сохранить. Попробуйте ещё раз."});
+Object.assign(T.tr,{adminBtn:"Yönetim paneli",adminP:"Ödeme talepleri, abonelikler ve ayarlar. Bunu yalnızca siz görürsünüz.",
+  stats:{total:"Kullanıcılar",trial:"Deneme",pending:"Kontrol bekliyor",active:"Aktif",revenue:"Aylık gelir"},
+  filters:{all:"Tümü",pending:"Bekleyen",active:"Aktif",trial:"Deneme"},approve:"Onayla · 30 gün",extend:"+30 gün uzat",reject:"Reddet",
+  noMembers:"Henüz kullanıcı yok. Biri uygulamada profil oluşturduğunda burada görünecek.",settingsH:"Ödeme ayarları",tmLabel:"Transferler için TMCELL numarası",
+  save:"Kaydet",saved:"Kaydedildi",payerS:"Gönderen numara",codeS:"Kod",reqS:"Talep",untilS:"bitiş",
+  noCloud:"Yönetim paneli, claude.ai'de yayınlanan uygulamada hesabınıza giriş yaptığınızda çalışır.",
+  rejectedMsg:"Ödeme onaylanmadı. Numarayı ve transfer kodunu kontrol edip talebi tekrar gönderin.",
+  statusNames:{trial:"deneme",pending:"kontrol bekliyor",active:"aktif",expired:"bitti",none:"abonelik yok",rejected:"reddedildi"},
+  loadSlow:"Veriler henüz yüklenmedi. İnternetinizi kontrol edin.",saveErr:"Kaydedilemedi. Tekrar deneyin."});
+
+/* ---------- CLOUD SYNC ---------- */
+const C={db:null,user:null,uid:null,owner:false,members:[],approvals:{},adminSub:false,loaded:false,slow:false};
+const tmNum=()=>ui.config?.tmcell||TMCELL_NUMBER;
+async function cloudInit(){
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  const [db,user]=await Promise.all([use("db"),use("user")]);C.db=db;C.user=user;
+  try{if(user){C.owner=!!(await user.isOwner());C.uid=await user.id()}}catch(e){}
+  if(db){
+    try{db.doc("config/app").onSnapshot(s=>{ui.config=s.exists?s.data():null;render();if(ui.layer)renderLayer()},()=>{})}catch(e){}
+    if(C.uid){try{db.doc("approvals/"+C.uid).onSnapshot(s=>{if(s.exists)applyApproval(s.data())},()=>{})}catch(e){}syncMember()}}
+  render();if(ui.layer)renderLayer()}
+function applyApproval(a){const now=Date.now();let ch=false;
+  if(a.status==="active"&&a.until>now&&(S.sub.status!=="active"||S.sub.until!==a.until)){S.sub={...S.sub,status:"active",until:a.until};ch=true}
+  else if(a.status==="rejected"&&S.sub.status==="pending"&&a.at>(S.sub.requested||0)){S.sub={...S.sub,status:"rejected",rejectedAt:a.at};ch=true}
+  if(ch){persist();syncMember();render();if(ui.layer)renderLayer()}}
+function syncMember(){if(!C.db||!C.uid||!S.profile)return;const p=S.profile,s=S.sub;
+  C.db.doc("members/"+C.uid).set({name:p.name,contact:p.contact||"",city:p.city||"",gender:p.gender||"x",created:p.created||Date.now(),lang:S.lang,
+    sub:{status:s.status,trialStart:s.trialStart||0,requested:s.requested||0,payer:s.payer||"",code:s.code||S.payCode,until:s.until||0},updated:Date.now()}).catch(()=>{})}
+function memberState(m){const now=Date.now(),a=C.approvals[m.id],s=m.sub||{};
+  if(a&&a.status==="active"&&a.until>now)return "active";
+  if(s.status==="pending"&&!(a&&a.at>(s.requested||0)))return "pending";
+  if(a&&a.status==="rejected"&&a.at>(s.requested||0)&&s.status!=="active")return "rejected";
+  if(s.trialStart&&now<s.trialStart+TRIAL_DAYS*864e5)return "trial";
+  return s.trialStart?"expired":"none"}
+function adminSubscribe(){if(C.adminSub||!C.db)return;C.adminSub=true;
+  const t=setTimeout(()=>{if(!C.loaded){C.slow=true;if(ui.layer==="admin")renderLayer()}},10000);
+  C.db.collection("members").onSnapshot(q=>{C.members=q.docs.map(d=>({id:d.id,...d.data()}));C.loaded=true;C.slow=false;clearTimeout(t);if(ui.layer==="admin")renderLayer()},()=>{C.loaded=true;clearTimeout(t)});
+  C.db.collection("approvals").onSnapshot(q=>{C.approvals={};q.docs.forEach(d=>C.approvals[d.id]=d.data());if(ui.layer==="admin")renderLayer()},()=>{})}
+function renderAdmin(el){const l=L(),now=Date.now();
+  if(!C.db||!C.owner){el.innerHTML=`<div class="sheet"><div class="top"><span class="label">${esc(l.adminBtn)}</span><button class="x" data-close aria-label="${esc(l.close)}">×</button></div><p class="muted">${esc(l.noCloud)}</p></div>`;
+    el.querySelector("[data-close]").onclick=()=>closeLayer();return}
+  adminSubscribe();
+  const rows=C.members.map(m=>({...m,st:memberState(m)})).sort((a,b)=>(b.st==="pending")-(a.st==="pending")||(b.updated||0)-(a.updated||0));
+  const cnt=k=>rows.filter(r=>r.st===k).length,f=ui.af||"all",shown=f==="all"?rows:rows.filter(r=>r.st===f);
+  const tmVal=ui.tmDraft??(ui.config?.tmcell||"");
+  el.innerHTML=`<div class="sheet"><div class="top"><span class="label">${esc(l.adminBtn)}</span><button class="x" data-close aria-label="${esc(l.close)}">×</button></div>
+    <p class="small muted">${esc(l.adminP)}</p>
+    <div class="adm-stats">${[["total",rows.length],["pending",cnt("pending")],["active",cnt("active")],["trial",cnt("trial")]].map(([k,v])=>`<div><b>${v}</b><span>${esc(l.stats[k])}</span></div>`).join("")}
+      <div class="wide"><b>${cnt("active")*PRICE_TMT} TMT</b><span>${esc(l.stats.revenue)} · ${cnt("active")} × ${PRICE_TMT}</span></div></div>
+    <div class="chips">${Object.keys(l.filters).map(k=>`<button class="chip" data-af="${k}" aria-pressed="${f===k}">${esc(l.filters[k])}${k==="pending"&&cnt("pending")?` · ${cnt("pending")}`:""}</button>`).join("")}</div>
+    ${C.slow&&!C.loaded?`<p class="status">${esc(l.loadSlow)}</p>`:""}
+    ${shown.length?`<ul class="adm-list">${shown.map(r=>{const a=C.approvals[r.id],s=r.sub||{};
+      return `<li><div class="row" style="justify-content:space-between"><b>${esc(r.name||"—")}</b><span class="badge st-${r.st}">${esc(l.statusNames[r.st])}</span></div>
+        <span class="small muted">${esc([r.contact,r.city].filter(Boolean).join(" · "))}</span>
+        ${s.payer?`<span class="small">${esc(l.payerS)}: <span class="code">${esc(s.payer)}</span> · ${esc(l.codeS)}: <span class="code">${esc(s.code||"")}</span></span>`:""}
+        ${s.requested?`<span class="small muted">${esc(l.reqS)}: ${esc(new Date(s.requested).toLocaleString(S.lang))}</span>`:""}
+        ${r.st==="active"&&a?`<span class="small muted">${esc(l.untilS)} ${esc(new Date(a.until).toLocaleDateString(S.lang))}</span>`:""}
+        <div class="row">${r.st==="active"?`<button class="ghost" data-ok="${esc(r.id)}">${esc(l.extend)}</button>`:`<button class="primary" data-ok="${esc(r.id)}" style="padding:9px 14px;font-size:13px">${esc(l.approve)}</button>`}
+          ${r.st==="pending"||r.st==="active"?`<button class="link danger" data-no="${esc(r.id)}">${esc(l.reject)}</button>`:""}</div></li>`}).join("")}</ul>`:(C.loaded?`<p class="muted small">${esc(l.noMembers)}</p>`:"")}
+    <h3>${esc(l.settingsH)}</h3>
+    <label class="f">${esc(l.tmLabel)}<input type="tel" id="admTm" value="${esc(tmVal)}" placeholder="+993 6_ __ __ __"></label>
+    ${st("adm")}<div><button class="primary" id="admSave">${esc(l.save)}</button></div></div>`;
+  el.querySelector("[data-close]").onclick=()=>closeLayer();
+  for(const b of el.querySelectorAll("[data-af]"))b.onclick=()=>{ui.af=b.dataset.af;renderLayer()};
+  $("admTm").oninput=e=>ui.tmDraft=e.target.value;
+  $("admSave").onclick=()=>{const v=(ui.tmDraft??"").trim();C.db.doc("config/app").set({tmcell:v,updated:Date.now()}).then(()=>{ui.tmDraft=undefined;setStatus("adm",l.saved)}).catch(()=>setStatus("adm",l.saveErr))};
+  for(const b of el.querySelectorAll("[data-ok]"))b.onclick=()=>{const id=b.dataset.ok,a=C.approvals[id],base=Math.max(Date.now(),a&&a.status==="active"?a.until:0);
+    b.disabled=true;C.db.doc("approvals/"+id).set({status:"active",until:base+30*864e5,at:Date.now()}).catch(()=>{b.disabled=false;setStatus("adm",l.saveErr)})};
+  for(const b of el.querySelectorAll("[data-no]"))b.onclick=()=>{b.disabled=true;C.db.doc("approvals/"+b.dataset.no).set({status:"rejected",at:Date.now()}).catch(()=>{b.disabled=false;setStatus("adm",l.saveErr)})}}
+
+/* ---------- AI ---------- */
+let sp=null;
+const getSample=()=>sp||(sp=(window.claude?.use?window.claude.use("sample"):Promise.resolve(null)).catch(()=>null));
+const OFF=["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"];
+const errText=e=>e&&e.code==="rate_limited"?L().busy:e&&OFF.includes(e.code)?L().aiOff:L().err;
+function profileText(){const p=S.profile||{},a=S.answers;
+  return JSON.stringify({name:p.name,gender:{f:"female",m:"male",x:"unspecified"}[p.gender]||"unspecified",age:age(),city:p.city||"",
+    occupation:a.occupation,relationship:a.relation,mood_1to5:a.mood,stress_1to5:a.stress,sleep:a.sleep,main_obstacle:a.obstacle,
+    life_areas_to_change:a.goals||[],main_goal_specific:(a.goalDetail||"").slice(0,400),dream_life:(a.dream||"").slice(0,600),
+    wants_to_feel:a.feel,core_values:a.values||[],fears:a.fears||[],spiritual_attitude:a.spirit,already_grateful_for:(a.grateful||"").slice(0,300),
+    affirmation_style:a.style,voice_pref:a.voice,practice_time:a.time,session_minutes:a.length,sound_pref:a.sound,meditation_experience:a.exp})}
+const langRule=()=>`Write in ${L().lang} only, natural native-quality wording.${S.lang==="ru"&&S.profile?.gender==="f"?" The person is a woman: use feminine grammatical forms in first-person phrases.":S.lang==="ru"&&S.profile?.gender==="m"?" The person is a man: use masculine grammatical forms.":""} Respect their spiritual_attitude (for "science" use psychology-based wording, for "faith" keep it respectful and non-denominational).`;
+function cleanSession(s,def){return {id:uid(),title:String(s.title||def.title).slice(0,60),purpose:String(s.purpose||"").slice(0,180),
+  kind:KINDS.includes(s.kind)?s.kind:"guided",freq:FREQS.includes(+s.freq)?+s.freq:432,beat:s.beat in BEATS?s.beat:"alpha",
+  texture:TEXTURES.includes(s.texture)?s.texture:def.texture,minutes:Math.min(30,Math.max(3,Math.round(+s.minutes||def.minutes))),script:null,lang:S.lang}}
+const SESSION_SHAPE=`{"title": string (max 5 words), "purpose": string (1 sentence), "kind": "guided"|"subliminal"|"sound", "freq": one of ${FREQS.join("|")}, "beat": "delta"|"theta"|"alpha"|"beta"|"none", "texture": "bowls"|"bells"|"rain"|"ocean"|"quiet", "minutes": number 3-30}`;
+const texPref=()=>TEXTURES.includes(S.answers.sound)?S.answers.sound:"bowls";
+
+function fallbackPlan(){
+  const a=S.answers,l=S.lang,fb=L().fb,goals=a.goals?.length?a.goals:["self"],min=+a.length||5,tex=texPref();
+  const affs=[...new Set(goals.flatMap(g=>GOALS[g][l]).concat(GOALS.confidence[l]))].slice(0,8).map(G);
+  const g0=GOALS[goals[0]];
+  let sessions=[
+    {title:fb.sMorning,purpose:fb.pMorning,kind:"guided",freq:528,beat:"alpha",texture:tex,minutes:min},
+    {title:fb.sSub(g0.name[l]),purpose:fb.pSub,kind:"subliminal",freq:g0.freq,beat:"theta",texture:tex,minutes:min},
+    {title:fb.sSleep,purpose:fb.pSleep,kind:"subliminal",freq:396,beat:"delta",texture:"bells",minutes:Math.max(10,min)},
+    {title:fb.sCalm,purpose:fb.pCalm,kind:"sound",freq:432,beat:"alpha",texture:"bowls",minutes:min}].map(s=>cleanSession(s,s));
+  if(a.time==="night"||a.sleep==="hard"||a.sleep==="wake")sessions=[sessions[2],sessions[0],sessions[1],sessions[3]];
+  return {summary:fb.summary(S.profile.name,goals.map(g=>GOALS[g].name[l]).join(", "),min),affirmations:affs,sessions,lang:l,ai:false}}
+
+async function makePlan(){
+  ui.genBusy=true;render();
+  const sample=await getSample();let plan=null;
+  if(sample){
+    const prompt=`You design a personal plan inside "Niyet", a premium manifestation & meditation app with singing-bowl soundscapes.
+Questionnaire and profile (codes in English): ${profileText()}
+${langRule()} Address the person by name, warmly. Use their goals, specific goal, dream, fears, values, obstacle and gratitude so it feels written only for them.
+Return only JSON:
+{"summary": string (3 sentences: what they want, what will help them, a gentle daily rhythm),
+ "affirmations": array of 8 short first-person present-tense affirmations in their preferred affirmation_style,
+ "sessions": array of 4 sessions, each ${SESSION_SHAPE}}
+Rules: at least one "guided", one "subliminal"; if sleep is poor or stress >=4 include a "delta" session; prefer their sound_pref as texture; use session_minutes as typical length; titles specific to this person.`;
+    try{const r=await sample.json(prompt,{cache:false});
+      if(r&&Array.isArray(r.affirmations)&&Array.isArray(r.sessions)&&r.sessions.length){const def={title:"Niyet",texture:texPref(),minutes:+S.answers.length||5};
+        plan={summary:String(r.summary||""),affirmations:r.affirmations.map(String).filter(Boolean).slice(0,10),sessions:r.sessions.slice(0,5).map(s=>cleanSession(s,def)),lang:S.lang,ai:true}}
+    }catch(e){}
+  }
+  S.plan=plan||fallbackPlan();S.tab="today";ui.genBusy=false;persist();Sound.ding();render();window.scrollTo(0,0)}
+
+/* ---------- TEMPLE SOUND ENGINE ---------- */
+function makeIR(ctx,sec,decay){const len=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}return b}
+const BOWL=[[1,1],[2.76,.45],[5.4,.2],[8.93,.08]],CHIME=[[1,1],[2.76,.25],[5.4,.08]];
+function strikeOn(ctx,bus,f,t,g,dur,partials){for(const [r,a] of partials){for(const dt of [-.6,.6]){
+  const o=ctx.createOscillator();o.type="sine";o.frequency.value=f*r+dt;const e=ctx.createGain();
+  const end=t+dur/Math.sqrt(r);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g*a*.5,t+.012);e.gain.exponentialRampToValueAtTime(.0001,end);
+  o.connect(e);bus(e);o.start(t);o.stop(end+.1)}}}
+function baseOf(f){let b=f;while(b>300)b/=2;return b}
+const Sound={ctx:null,
+  start(s,vol){this.stop();const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+    const ctx=this.ctx=new C(),comp=ctx.createDynamicsCompressor();comp.connect(ctx.destination);
+    const m=this.master=ctx.createGain();m.gain.value=0;m.connect(comp);m.gain.linearRampToValueAtTime(vol,ctx.currentTime+4);
+    const rev=ctx.createConvolver();rev.buffer=makeIR(ctx,6,2.4);const wet=ctx.createGain();wet.gain.value=.7;rev.connect(wet);wet.connect(m);
+    const dry=ctx.createGain();dry.gain.value=.5;dry.connect(m);
+    const bus=this.bus=n=>{n.connect(dry);n.connect(rev)};
+    const f0=this.f0=baseOf(s.freq);
+    // warm drone pad
+    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=650;const pad=ctx.createGain();pad.gain.value=s.texture==="quiet"?.55:.85;lp.connect(pad);bus(pad);
+    [[f0/2,.05],[f0*.75,.025],[f0,.02]].forEach(([f,g],i)=>{const o=ctx.createOscillator();o.type=i?"triangle":"sine";o.frequency.value=f;o.detune.value=(i-1)*4;
+      const gn=ctx.createGain();gn.gain.value=g;const lfo=ctx.createOscillator();lfo.frequency.value=.05+i*.031;const la=ctx.createGain();la.gain.value=g*.6;
+      lfo.connect(la);la.connect(gn.gain);o.connect(gn);gn.connect(lp);o.start();lfo.start()});
+    // gentle binaural beneath
+    const b=BEATS[s.beat]||0;
+    if(b&&ctx.createStereoPanner){[[f0,-1],[f0+b,1]].forEach(([f,p])=>{const o=ctx.createOscillator();o.frequency.value=f;const g=ctx.createGain();g.gain.value=.022;const pn=ctx.createStereoPanner();pn.pan.value=p;o.connect(g);g.connect(pn);pn.connect(dry);o.start()})}
+    // nature textures
+    if(s.texture==="rain"||s.texture==="ocean"){const len=ctx.sampleRate*4,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+      if(s.texture==="rain"){for(let i=0;i<len;i++)d[i]=Math.random()*2-1}else{let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}}
+      const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=s.texture==="rain"?2600:900;
+      const g=ctx.createGain();g.gain.value=s.texture==="rain"?.07:.22;src.connect(f);f.connect(g);g.connect(dry);g.connect(rev);
+      if(s.texture==="ocean"){const lfo=ctx.createOscillator();lfo.frequency.value=.08;const la=ctx.createGain();la.gain.value=.18;lfo.connect(la);la.connect(g.gain);lfo.start()}
+      src.start()}
+    this.nextBowl=ctx.currentTime+.6;this.nextChime=ctx.currentTime+5;this.alt=false;this.tex=s.texture;
+    this.timer=setInterval(()=>this.sched(),250);return true},
+  sched(){const c=this.ctx;if(!c||c.state!=="running")return;const now=c.currentTime,f0=this.f0,tex=this.tex;
+    const every={bowls:10,bells:17,rain:20,ocean:20,quiet:24}[tex]||14;
+    if(now+.5>this.nextBowl){this.alt=!this.alt;strikeOn(c,this.bus,this.alt?f0:f0*1.5,this.nextBowl,this.alt?.22:.14,16,BOWL);this.nextBowl+=every*(.8+Math.random()*.4)}
+    if((tex==="bells"||tex==="bowls")&&now+.5>this.nextChime){const pent=[1,9/8,5/4,3/2,5/3,2],f=f0*4*pent[Math.floor(Math.random()*6)];
+      strikeOn(c,this.bus,f,this.nextChime,tex==="bells"?.06:.035,6,CHIME);this.nextChime+=(tex==="bells"?3.5:8)+Math.random()*4}},
+  vol(v){if(this.master)this.master.gain.setTargetAtTime(v,this.ctx.currentTime,.25)},
+  pause(){this.ctx?.suspend()},resume(){this.ctx?.resume()},
+  stop(){clearInterval(this.timer);if(!this.ctx)return;const c=this.ctx;try{this.master.gain.setTargetAtTime(0,c.currentTime,.6)}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},2500);this.ctx=null},
+  ding(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;const c=new C();const rev=c.createConvolver();rev.buffer=makeIR(c,4,2.6);const g=c.createGain();g.gain.value=.6;rev.connect(g);g.connect(c.destination);
+    const bus=n=>{n.connect(rev);n.connect(c.destination)};strikeOn(c,bus,264,c.currentTime+.05,.2,9,BOWL);setTimeout(()=>{try{c.close()}catch(e){}},10000)}catch(e){}}};
+
+/* ---------- VOICE ---------- */
+const FEM=/female|женск|kadın|milena|katya|irina|svetlana|dariya|ekaterina|anna|elena|natali|polina|yelda|seda|filiz|emel|zeynep|ayşe|svetlana|alena|tatyana/i;
+const MAL=/\bmale|мужск|erkek|yuri|pavel|dmitr|maxim|ahmet|tolga|cem\b|emre|mehmet|artem|ivan/i;
+function voicesFor(){try{return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(S.lang))}catch(e){return []}}
+function scoreVoice(v){let s=0;const n=v.name;if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=20;if(/premium|enhanced|улучш|gelişmiş|siri/i.test(n))s+=45;if(/google/i.test(n))s+=25;
+  const p=S.answers.voice;if(p==="female"&&FEM.test(n))s+=15;if(p==="male"&&MAL.test(n))s+=15;if(p==="female"&&MAL.test(n))s-=10;if(p==="male"&&FEM.test(n))s-=10;return s}
+/* Android app: the WebView has no speechSynthesis, so use the native text-to-speech plugin */
+const NTTS=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech)||null;
+function stopVoice(){try{speechSynthesis.cancel()}catch(e){}if(NTTS)NTTS.stop().catch(()=>{})}
+function pickVoice(){if(NTTS)return {name:"Android",lang:S.lang};const vs=voicesFor();if(!vs.length)return null;if(S.voiceName){const v=vs.find(v=>v.name===S.voiceName);if(v)return v}return vs.slice().sort((a,b)=>scoreVoice(b)-scoreVoice(a))[0]}
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener?.("voiceschanged",()=>{if(ui.layer==="profile")renderLayer()})}catch(e){}
+function chunks(text){return String(text).split(/(?<=[.!?…])\s+/).flatMap(s=>s.length>140?s.split(/(?<=[,;:])\s+/):[s]).map(s=>s.trim()).filter(Boolean)}
+function say(text,vol,cb){let done=false;const fin=()=>{if(done)return;done=true;cb&&cb()};
+  const parts=chunks(text);const v=pickVoice();
+  if(NTTS){let i=0;const nx=()=>{if(done)return;if(i>=parts.length){fin();return}
+      NTTS.speak({text:parts[i++],lang:S.lang==="tr"?"tr-TR":"ru-RU",rate:S.rate,pitch:.96,volume:vol,category:"playback"}).then(()=>setTimeout(nx,420),()=>setTimeout(nx,420))};
+    nx();return}
+  if(!("speechSynthesis" in window)||!v){setTimeout(fin,1800+text.length*85);return}
+  let i=0;const nextPart=()=>{if(done)return;if(i>=parts.length){fin();return}
+    const u=new SpeechSynthesisUtterance(parts[i++]);u.voice=v;u.lang=v.lang;u.rate=S.rate;u.pitch=.96;u.volume=vol;
+    let ended=false;const go=()=>{if(ended)return;ended=true;setTimeout(nextPart,420)};u.onend=go;u.onerror=go;setTimeout(go,2500+u.text.length*120);
+    speechSynthesis.speak(u)};
+  nextPart()}
+function quickSay(text){stopVoice();say(text,1)}
+
+/* ---------- PLAYER ---------- */
+let P=null;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.max(0,s%60)).padStart(2,"0")}`;
+function metaLine(s){const l=L();return [`${s.freq} ${l.hz}`,l.freqNames[s.freq],l.beats[s.beat],l.textures[s.texture],`${s.minutes} ${l.minShort}`].filter(Boolean).join(" · ")}
+async function getScript(s){
+  if(s.script&&s.lang===S.lang)return s.script;
+  const sample=await getSample();const affs=(S.plan?.affirmations||[]).slice(0,6);
+  if(sample){try{const r=await sample.json(`Write a guided meditation script to be read slowly by a calm voice over singing bowls at ${s.freq} Hz.
+Session: "${s.title}". ${s.purpose}. Length about ${s.minutes} minutes.
+Person: ${profileText()}
+${langRule()} Speak to them gently, mention their real goal and dream once, include breathing cues, body relaxation and some of their affirmations: ${JSON.stringify(affs)}.
+Reply with only a JSON array of ${Math.min(26,8+s.minutes)} short lines (each one or two short sentences, use "…" for soft pauses), no headings.`,{cache:false});
+    if(Array.isArray(r)&&r.length){s.script=r.map(String).filter(Boolean);s.lang=S.lang;persist();return s.script}}catch(e){}}
+  const fb=L().fb;return [fb.g1,fb.g2,fb.g3,...affs.slice(0,5),fb.g2,...affs.slice(5),fb.gEnd]}
+async function play(s){
+  if(!gate())return;
+  stopPlayer(true);const l=L(),o=$("player");o.hidden=false;o.classList.remove("run","paused");
+  $("plKind").textContent=l.kinds[s.kind];$("plTitle").textContent=s.title;$("plMeta").textContent=metaLine(s);
+  $("volSoundL").textContent=l.volSound;$("volVoiceL").textContent=l.volVoice;$("plStop").textContent=l.stop;$("plPause").textContent=l.pause;
+  $("volVoice").value=s.kind==="subliminal"?.14:.9;
+  const hints=[];if(BEATS[s.beat])hints.push(l.headphones);if(s.kind==="subliminal")hints.push(l.subHint);if(s.kind!=="sound"&&!pickVoice())hints.push(l.noVoice);
+  $("plHint").textContent=hints.join(" ");$("plTimer").textContent=fmt(s.minutes*60);$("plPhase").textContent="";
+  const me=P={s,left:s.minutes*60,paused:false,timers:[]};
+  Sound.start(s,+$("volSound").value);
+  let lines;
+  if(s.kind==="guided"){$("plLine").className="line";$("plLine").textContent=l.preparing;lines=await getScript(s);if(P!==me)return}
+  else lines=S.plan?.affirmations?.length?S.plan.affirmations:GOALS.self[S.lang].map(G);
+  o.classList.add("run");let inh=true;$("plPhase").textContent=l.inhale;
+  me.timers.push(setInterval(()=>{if(me.paused)return;inh=!inh;$("plPhase").textContent=inh?l.inhale:l.exhale},4000));
+  me.timers.push(setInterval(()=>{if(me.paused)return;me.left--;$("plTimer").textContent=fmt(me.left);if(me.left<=0)finish()},1000));
+  let i=0;const gap=s.kind==="guided"?Math.max(3,Math.min(14,(s.minutes*60*.75)/Math.max(1,lines.length)-6)):s.kind==="subliminal"?2:10;
+  const step=()=>{if(P!==me)return;if(me.paused){me.timers.push(setTimeout(step,800));return}
+    if(s.kind==="guided"&&i>=lines.length){$("plLine").textContent="";return}
+    const text=lines[i%lines.length];i++;$("plLine").className=s.kind==="subliminal"?"line sub":"line";$("plLine").textContent=text;
+    if(s.kind==="sound"){me.timers.push(setTimeout(step,gap*1000));return}
+    say(text,+$("volVoice").value,()=>{if(P===me)me.timers.push(setTimeout(step,gap*1000))})};
+  me.timers.push(setTimeout(step,s.kind==="guided"?3500:6000))}
+function stopPlayer(silent){if(P){P.timers.forEach(x=>{clearTimeout(x);clearInterval(x)});P=null}stopVoice();Sound.stop();if(!silent)$("player").hidden=true}
+function finish(){const l=L();stopPlayer(true);$("player").classList.remove("run","paused");$("plPhase").textContent="";
+  $("plLine").className="line";$("plLine").textContent=l.done;$("plPause").textContent=l.toJournal;$("plStop").textContent=l.close;$("plTimer").textContent="0:00";
+  setTimeout(()=>Sound.ding(),2600);const k=dkey(new Date());if(!S.days.includes(k))S.days.push(k);persist();render()}
+$("plPause").onclick=()=>{const l=L();
+  if(!P){$("player").hidden=true;S.tab="journal";persist();render();return}
+  P.paused=!P.paused;$("player").classList.toggle("paused",P.paused);$("plPause").textContent=P.paused?l.resume:l.pause;
+  if(P.paused){Sound.pause();try{speechSynthesis.pause()}catch(e){}}else{Sound.resume();try{speechSynthesis.resume()}catch(e){}}};
+$("plStop").onclick=()=>stopPlayer();
+$("volSound").oninput=e=>Sound.vol(+e.target.value);
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("player").hidden)stopPlayer();else if(ui.layer)closeLayer()});
+
+/* ---------- HELPERS ---------- */
+function setStatus(k,v){ui.status[k]=v;const el=document.querySelector(`[data-status="${k}"]`);if(el)el.textContent=v||""}
+const st=k=>`<div class="status" data-status="${k}" role="status">${esc(ui.status[k]||"")}</div>`;
+const orn=`<div class="ornament" aria-hidden="true"><i></i></div>`;
+async function ai(key,fn,sk=key){if(!gate())return;const sample=await getSample();if(!sample){setStatus(sk,L().aiOff);return}
+  ui.busy[key]=true;render();try{await fn(sample);ui.status[sk]=""}catch(e){ui.status[sk]=errText(e)}ui.busy[key]=false;render()}
+
+/* ---------- AUTH ---------- */
+function renderAuth(el){const l=L();
+  if(ui.auth==="signup"){const p=ui.draft||(ui.draft={name:"",contact:"",birth:"",gender:"x",city:""});
+    el.innerHTML=`<h1>${esc(l.signupH)}</h1><p class="muted">${esc(l.signupP)}</p>
+      <label class="f">${esc(l.f.name)}<input type="text" id="fName" value="${esc(p.name)}" autocomplete="given-name"></label>
+      <label class="f">${esc(l.f.contact)}<input type="text" id="fContact" value="${esc(p.contact)}" autocomplete="tel"></label>
+      <label class="f">${esc(l.f.birth)}<input type="date" id="fBirth" value="${esc(p.birth)}"></label>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600">${esc(l.f.gender)}
+        <div class="seg">${["f","m","x"].map(g=>`<button data-g="${g}" aria-pressed="${p.gender===g}">${esc(l.genders[g])}</button>`).join("")}</div></div>
+      <label class="f">${esc(l.f.city)}<input type="text" id="fCity" value="${esc(p.city)}" autocomplete="address-level2"></label>
+      ${st("signup")}<button class="primary wide" id="fGo">${esc(l.cont)}</button><button class="link" id="fBack">${esc(l.back)}</button>`;
+    for(const [id,k] of [["fName","name"],["fContact","contact"],["fBirth","birth"],["fCity","city"]])$(id).oninput=e=>p[k]=e.target.value;
+    for(const b of el.querySelectorAll("[data-g]"))b.onclick=()=>{p.gender=b.dataset.g;render()};
+    $("fGo").onclick=()=>{if(!p.name.trim()){setStatus("signup",l.needName);return}
+      S.profile={...p,name:p.name.trim(),created:Date.now()};S.loggedIn=true;S.quizStep=-1;ui.draft=null;persist();syncMember();Sound.ding();render();window.scrollTo(0,0)};
+    $("fBack").onclick=()=>{ui.auth="welcome";render()};return}
+  if(ui.auth==="login"){
+    el.innerHTML=`<div class="hero-mark">${logo("lgA",false)}</div><h1 class="center">${esc(l.loginH)}</h1>
+      ${S.profile?`<button class="primary wide" id="lgGo">${esc(l.continueAs(S.profile.name))}</button>`:`<p class="center muted">${esc(l.noProfile)}</p><button class="primary wide" id="lgNew">${esc(l.signup)}</button>`}
+      <p class="note center">${esc(l.deviceNote)}</p><button class="link" id="lgBack">${esc(l.back)}</button>`;
+    if($("lgGo"))$("lgGo").onclick=()=>{S.loggedIn=true;persist();Sound.ding();render()};
+    if($("lgNew"))$("lgNew").onclick=()=>{ui.auth="signup";render()};
+    $("lgBack").onclick=()=>{ui.auth="welcome";render()};return}
+  el.innerHTML=`<div class="hero-mark">${logo("lgW",false)}</div>
+    <h1 class="center">${esc(l.welcomeH)}</h1>${orn}<p class="center muted">${esc(l.welcomeP)}</p>
+    <div class="stack" style="margin-top:8px"><button class="primary wide" id="wSign">${esc(l.signup)}</button><button class="ghost wide" id="wLog">${esc(l.login)}</button></div>`;
+  $("wSign").onclick=()=>{ui.auth="signup";render()};$("wLog").onclick=()=>{ui.auth="login";render()}}
+
+/* ---------- QUIZ ---------- */
+function renderQuiz(el){const l=L();
+  if(ui.genBusy){el.innerHTML=`<div class="gen"><div class="orb" style="animation:breathe 5s ease-in-out infinite"></div><h2>${esc(l.genning)}</h2><p class="muted">${esc(l.genSub)}</p></div>`;return}
+  if(S.quizStep<0){el.innerHTML=`<div class="hero-mark">${logo("lgQ",false)}</div><h1 class="center">${esc(l.introH)}</h1>${orn}<p class="center muted">${esc(l.introP)}</p>
+    <button class="primary wide" id="qBegin">${esc(l.begin)}</button>`;$("qBegin").onclick=()=>{S.quizStep=0;persist();render()};return}
+  const q=Q[S.quizStep],a=S.answers,n=Q.length;let body="";
+  if(q.type==="textarea")body=`<textarea id="qIn" rows="5" placeholder="${esc(G(l.ph[q.id]||""))}">${esc(a[q.id]||"")}</textarea><p class="small muted">${esc(l.optional)}</p>`;
+  else{const label=o=>q.id==="goals"?GOALS[o].name[S.lang]:q.id==="length"?l.mins(+o):G(l.o[q.id][o]);
+    const sel=o=>q.type==="multi"?(a[q.id]||[]).includes(o):a[q.id]===o;
+    body=(q.type==="multi"?`<p class="small muted">${esc(l.upTo3)}</p>`:"")+`<div class="opts">${q.opts.map(o=>`<button class="opt ${q.type}" data-o="${o}" aria-pressed="${sel(o)}"><span class="mk">${sel(o)?"✓":""}</span>${esc(label(o))}</button>`).join("")}</div>`}
+  el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="label">${esc(l.sec[q.sec])}</span><span class="small muted" style="font-variant-numeric:tabular-nums">${S.quizStep+1} / ${n}</span></div>
+    <div class="progress"><i style="width:${((S.quizStep+1)/n)*100}%"></i></div><h2>${esc(l.q[q.id])}</h2>${body}${st("quiz")}
+    <div class="row">${S.quizStep>0?`<button class="ghost" id="qBack">${esc(l.back)}</button>`:""}<button class="primary" id="qNext" style="flex:1">${esc(S.quizStep===n-1?l.finish:l.next)}</button></div>`;
+  for(const b of el.querySelectorAll(".opt"))b.onclick=()=>{const o=b.dataset.o;
+    if(q.type==="multi"){let v=a[q.id]||[];v=v.includes(o)?v.filter(x=>x!==o):v.length<q.max?[...v,o]:v;a[q.id]=v}else a[q.id]=o;
+    ui.status.quiz="";persist();render();if(q.type==="single")setTimeout(()=>{if(Q[S.quizStep]===q&&S.quizStep<n-1){S.quizStep++;persist();render()}},260)};
+  const inp=$("qIn");if(inp)inp.oninput=()=>{a[q.id]=inp.value;persist()};
+  if($("qBack"))$("qBack").onclick=()=>{S.quizStep--;persist();render()};
+  $("qNext").onclick=()=>{if(q.type==="single"&&!a[q.id]||q.type==="multi"&&!(a[q.id]||[]).length){setStatus("quiz",l.pickOne);return}
+    if(S.quizStep<n-1){S.quizStep++;persist();render();window.scrollTo(0,0)}else makePlan()}}
+
+/* ---------- PAYWALL ---------- */
+function paywallHTML(full){const l=L(),st0=subState(),locked=st0==="expired"||(st0==="none"&&S.paywallSeen);
+  return `${full?`<div class="hero-mark">${logo("lgP",false)}</div>`:`<div class="top"><span class="label">${esc(l.subH)}</span><button class="x" data-close aria-label="${esc(l.close)}">×</button></div>`}
+  <h2 ${full?'class="center"':""}>${esc(locked&&st0==="expired"?l.lockedH:l.pwH)}</h2>${locked&&st0==="expired"?`<p class="muted">${esc(l.lockedP)}</p>`:""}
+  <ul class="benefits">${l.pwBenefits.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
+  ${st0==="none"?`<div class="price"><span class="label">${esc(l.trialCard)}</span><b>${esc(l.trialThen)}</b><span class="small muted">${esc(l.cancelNote)}</span></div>
+    <button class="primary wide" id="pwTrial">${esc(l.startTrial)}</button>`:`<p class="small"><span class="badge">${esc(subLine())}</span></p>`}
+  <h3>${esc(l.methodH)}</h3>
+  <div class="method" aria-disabled="true"><div class="h"><span>${esc(l.card)}</span><span class="badge">${esc(l.soon)}</span></div><p class="small muted">${esc(l.cardNote)}</p></div>
+  <div class="method"><div class="h"><span>${esc(l.tmcell)}</span></div>
+    ${S.sub.status==="rejected"?`<p class="status">${esc(l.rejectedMsg)}</p>`:""}${subState()==="pending"?`<p class="small">${esc(l.pendingMsg)}</p>`:`<ol>${l.tmSteps.map((f,i)=>`<li>${i===0?esc(f("")).trim()+` <span class="code">${esc(tmNum())}</span>`:i===1?esc(f("")).trim()+` <span class="code">${esc(S.payCode)}</span>`:esc(G(f()))}</li>`).join("")}</ol>
+    <label class="f">${esc(l.payerL)}<input type="tel" id="pwPayer" placeholder="${esc(l.payerPh)}" value="${esc(ui.payer||"")}"></label>
+    ${st("pay")}<button class="ghost wide" id="pwPaid">${esc(G(l.paid))}</button>`}
+    ${ui.config?.tmcell?"":`<p class="note">${esc(l.demoNote)}</p>`}</div>
+  ${full?`<button class="link" id="pwLater" style="align-self:center">${esc(l.later)}</button>`:""}`}
+function bindPaywall(root){const l=L();
+  const t=root.querySelector("#pwTrial");if(t)t.onclick=()=>{S.sub={status:"trial",trialStart:Date.now()};S.paywallSeen=true;persist();syncMember();Sound.ding();closeLayer(true);render()};
+  const p=root.querySelector("#pwPayer");if(p)p.oninput=e=>ui.payer=e.target.value;
+  const b=root.querySelector("#pwPaid");if(b)b.onclick=()=>{const v=(ui.payer||"").trim();if(v.replace(/\D/g,"").length<8){setStatus("pay",l.needPayer);return}
+    S.sub={...S.sub,status:"pending",method:"tmcell",payer:v,requested:Date.now(),code:S.payCode};S.paywallSeen=true;persist();syncMember();render();if(ui.layer)renderLayer()};
+  const lt=root.querySelector("#pwLater");if(lt)lt.onclick=()=>{S.paywallSeen=true;persist();render()};
+  const c=root.querySelector("[data-close]");if(c)c.onclick=()=>closeLayer()}
+
+/* ---------- LAYERS ---------- */
+function openLayer(k){ui.layer=k;ui.delArm=false;renderLayer()}
+function closeLayer(silent){ui.layer=null;$("layer").hidden=true;$("layer").innerHTML="";if(!silent)render()}
+function renderLayer(){const el=$("layer"),l=L();if(!ui.layer){el.hidden=true;return}el.hidden=false;
+  if(ui.layer==="paywall"){el.innerHTML=`<div class="sheet">${paywallHTML(false)}</div>`;bindPaywall(el);return}
+  if(ui.layer==="admin"){renderAdmin(el);return}
+  const p=S.profile,vs=voicesFor(),cur=pickVoice();
+  el.innerHTML=`<div class="sheet"><div class="top"><span class="label">${esc(l.profH)}</span><button class="x" data-close aria-label="${esc(l.close)}">×</button></div>
+    <div class="row"><div class="avatar" style="width:52px;height:52px;font-size:20px;display:grid;place-items:center">${esc(p.name[0]||"N")}</div>
+      <div><b style="font-family:var(--display);font-size:24px">${esc(p.name)}</b><p class="small muted">${esc([p.contact,p.city,age()?age()+"":""].filter(Boolean).join(" · "))}</p></div></div>
+    ${C.owner?`<button class="primary" id="prAdmin">${esc(l.adminBtn)}</button>`:""}
+    ${orn}<h3>${esc(l.subH)}</h3><p><span class="badge">${esc(subLine())}</span></p><button class="ghost" id="prSub">${esc(l.manage)}</button>
+    <h3>${esc(l.voiceH)}</h3>
+    <select id="prVoice"><option value="">${esc(l.voiceAuto)}${cur&&!S.voiceName?" ("+esc(cur.name)+")":""}</option>${vs.map(v=>`<option value="${esc(v.name)}" ${S.voiceName===v.name?"selected":""}>${esc(v.name)}</option>`).join("")}</select>
+    <label class="f">${esc(l.rate)}<input type="range" id="prRate" min="0.6" max="1.1" step="0.02" value="${S.rate}"></label>
+    <button class="ghost" id="prTest">▶ ${esc(l.test)}</button><p class="note">${esc(l.voiceNote)}</p>
+    <h3>${esc(l.langH)}</h3><div class="seg"><button data-pl="ru" aria-pressed="${S.lang==="ru"}">Русский</button><button data-pl="tr" aria-pressed="${S.lang==="tr"}">Türkçe</button></div>
+    ${orn}<button class="link" id="prRetake">${esc(l.retake)}</button><button class="link" id="prOut">${esc(l.logout)}</button>
+    <button class="link danger" id="prDel">${esc(ui.delArm?l.confirmDel:l.delProfile)}</button></div>`;
+  el.querySelector("[data-close]").onclick=()=>closeLayer();
+  $("prSub").onclick=()=>openLayer("paywall");if($("prAdmin"))$("prAdmin").onclick=()=>openLayer("admin");
+  $("prVoice").onchange=e=>{S.voiceName=e.target.value;persist()};
+  $("prRate").oninput=e=>{S.rate=+e.target.value;persist()};
+  $("prTest").onclick=()=>quickSay(l.testText);
+  for(const b of el.querySelectorAll("[data-pl]"))b.onclick=()=>{S.lang=b.dataset.pl;persist();render();renderLayer()};
+  $("prRetake").onclick=()=>{S.plan=null;S.quizStep=-1;persist();closeLayer()};
+  $("prOut").onclick=()=>{S.loggedIn=false;ui.auth="login";persist();closeLayer()};
+  $("prDel").onclick=()=>{if(!ui.delArm){ui.delArm=true;renderLayer();return}if(C.db&&C.uid)C.db.doc("members/"+C.uid).delete().catch(()=>{});const lang=S.lang;S=fresh();S.lang=lang;persist();try{localStorage.removeItem(KEY)}catch(e){}ui.auth="welcome";closeLayer()}}
+$("layer").addEventListener("click",e=>{if(e.target===$("layer"))closeLayer()});
+
+/* ---------- TODAY ---------- */
+function sessCard(s,rec){const l=L(),lock=!canUse();return `<div class="sess ${rec?"rec":""}"><div class="top"><span class="kind">${esc(l.kinds[s.kind])}</span>${rec?"":`<button class="x" data-del="${s.id}" aria-label="${esc(l.del)}">×</button>`}</div>
+  <b>${esc(s.title)}</b>${s.purpose?`<p class="small">${esc(s.purpose)}</p>`:""}<span class="meta">${esc(metaLine(s))}</span>
+  <button class="primary" data-play="${s.id}">${lock?"🔒":"▶"} ${esc(l.start)}</button></div>`}
+function bindSess(el){for(const b of el.querySelectorAll("[data-play]"))b.onclick=()=>{const s=S.plan.sessions.find(x=>x.id===b.dataset.play)||ui.quick;if(s)play(s)};
+  for(const b of el.querySelectorAll("[data-del]"))b.onclick=()=>{S.plan.sessions=S.plan.sessions.filter(x=>x.id!==b.dataset.del);persist();render()}}
+function renderToday(el){
+  const l=L(),p=S.plan,affs=p.affirmations.length?p.affirmations:GOALS.self[S.lang].map(G);
+  const today=affs[Math.floor(Date.now()/864e5)%affs.length],done=S.days.includes(dkey(new Date()));
+  let streak=0;{const d=new Date();while(S.days.includes(dkey(d))){streak++;d.setDate(d.getDate()-1)}}
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));let w;try{w=d.toLocaleDateString(S.lang,{weekday:"narrow"})}catch(e){w="·"}return {k:dkey(d),w}});
+  const moodOf=k=>{const e=S.journal.filter(j=>dkey(new Date(j.date))===k&&j.mood);return e.length?e[e.length-1].mood:0};
+  const h=new Date().getHours(),rec=((h>=21||h<5)&&p.sessions.find(s=>s.beat==="delta"))||p.sessions[0];const sst=subState();
+  el.innerHTML=`${sst==="trial"||sst==="expired"||sst==="none"?`<div class="trialbar"><span>${esc(subLine())}</span><button class="link" id="tSub">${esc(l.manage)}</button></div>`:""}
+    <h1>${esc(l.hello(S.profile.name))}</h1>
+    <p class="summary">${esc(p.summary)}</p>${!p.ai?`<p class="small muted">${esc(l.planOff)}</p>`:""}
+    ${p.lang!==S.lang?`<div><button class="ghost" id="regen">${esc(l.regen)}</button></div>`:""}
+    <div class="card gold"><span class="label">${esc(l.todayLabel)}</span><blockquote>${esc(today)}</blockquote>
+      <div class="row"><button class="primary" id="markBtn" ${done?"disabled":""}>${esc(done?l.marked+" ✓":G(l.mark))}</button><button class="ghost" id="listenToday">▶ ${esc(l.listen)}</button><span class="streak">${esc(l.streak(streak))}</span></div>
+      <div class="dots">${days.map(d=>`<span class="${S.days.includes(d.k)?"on":""}">${esc(d.w)}</span>`).join("")}</div></div>
+    ${rec?`<h3>${esc(l.rec)}</h3>${sessCard(rec,true)}`:""}
+    <h3>${esc(l.myAffs)}</h3>
+    <ul class="affs">${affs.map((a,i)=>`<li><span>${esc(a)}</span><button class="icon" data-say="${i}" aria-label="${esc(l.listen)}">▶</button><button class="icon ${S.fav.includes(a)?"on":""}" data-fav="${i}" aria-label="${esc(l.fav)}">♥</button></li>`).join("")}</ul>
+    <div><button class="ghost" id="moreAffs" ${ui.busy.more?"disabled":""}>${esc(ui.busy.more?l.thinking:"✦ "+l.moreAffs)}</button></div>${st("more")}
+    <h3>${esc(l.moodWeek)}</h3>
+    <div class="moods">${days.map(d=>{const m=moodOf(d.k);return `<div><i class="${m?"":"none"}" style="${m?`height:${8+m*8}px`:""}"></i>${esc(d.w)}</div>`}).join("")}</div>`;
+  if($("tSub"))$("tSub").onclick=()=>openLayer("paywall");
+  $("markBtn").onclick=()=>{const k=dkey(new Date());if(!S.days.includes(k))S.days.push(k);persist();render()};
+  $("listenToday").onclick=()=>quickSay(today);
+  for(const b of el.querySelectorAll("[data-say]"))b.onclick=()=>quickSay(affs[+b.dataset.say]);
+  for(const b of el.querySelectorAll("[data-fav]"))b.onclick=()=>{const a=affs[+b.dataset.fav];S.fav=S.fav.includes(a)?S.fav.filter(x=>x!==a):[...S.fav,a];persist();render()};
+  bindSess(el);if($("regen"))$("regen").onclick=()=>{if(gate())makePlan()};
+  $("moreAffs").onclick=()=>ai("more",async sample=>{const r=await sample.json(`Write 4 NEW short first-person present-tense affirmations for this person: ${profileText()}. ${langRule()} Style: ${S.answers.style||"soft"}. Avoid repeating: ${JSON.stringify(affs)}. Reply with only a JSON array of 4 strings.`,{cache:false});
+    if(Array.isArray(r)){S.plan.affirmations.push(...r.map(String).filter(Boolean).slice(0,4));persist()}})}
+
+/* ---------- PRACTICE ---------- */
+function renderPractice(el){const l=L();
+  el.innerHTML=`<h1>${esc(l.yourSess)}</h1><div class="sessions">${S.plan.sessions.map(s=>sessCard(s,false)).join("")}</div>
+    ${orn}<h3>${esc(l.newSessH)}</h3><textarea id="newSess" rows="2" placeholder="${esc(l.newSessPh)}">${esc(ui.newSess||"")}</textarea>
+    <div><button class="primary" id="newSessBtn" ${ui.busy.sess?"disabled":""}>${esc(ui.busy.sess?l.thinking:"✦ "+l.create)}</button></div>${st("sess")}
+    <h3>${esc(l.freqH)}</h3><div class="chips">${FREQS.map(f=>`<button class="chip" data-freq="${f}">${f} ${esc(l.hz)}<small>${esc(l.freqNames[f])}</small></button>`).join("")}</div>
+    <p class="disclaimer">${esc(l.disclaimer)}</p>`;
+  bindSess(el);$("newSess").oninput=e=>ui.newSess=e.target.value;
+  for(const b of el.querySelectorAll("[data-freq]"))b.onclick=()=>{const f=+b.dataset.freq;ui.quick=cleanSession({title:`${f} ${l.hz}`,purpose:l.freqNames[f],kind:"sound",freq:f,beat:"none",texture:texPref(),minutes:10},{texture:"bowls",minutes:10});play(ui.quick)};
+  $("newSessBtn").onclick=()=>{const need=(ui.newSess||"").trim();if(!need){setStatus("sess",l.empty);return}
+    ai("sess",async sample=>{const r=await sample.json(`Design ONE personal practice session for a meditation app with singing-bowl soundscapes. Person: ${profileText()}. They need it for: """${need.slice(0,400)}""". ${langRule()} (title and purpose). Reply with only JSON: ${SESSION_SHAPE}`,{cache:false});
+      if(r&&typeof r==="object"){S.plan.sessions.unshift(cleanSession(r,{title:need.slice(0,40),texture:texPref(),minutes:+S.answers.length||5}));ui.newSess="";persist()}})}}
+
+/* ---------- COACH ---------- */
+function renderCoach(el){const l=L(),busy=ui.busy.chat;
+  el.innerHTML=`<h1>${esc(l.coachH)}</h1><p class="muted small">${esc(l.coachP)}</p>
+    <div class="chat">${S.chat.map(m=>`<div class="msg ${m.role}">${esc(m.content)}</div>`).join("")}${busy?`<div class="msg assistant" id="live">${esc(ui.live||l.thinking)}</div>`:""}</div>
+    ${!S.chat.length?`<div class="chips">${l.coachChips.map((c,i)=>`<button class="chip" data-chip="${i}">${esc(c)}</button>`).join("")}</div>`:""}
+    <div class="composer"><textarea id="chatIn" rows="2" placeholder="${esc(l.coachPh)}"></textarea><button class="primary" id="chatSend" ${busy?"disabled":""}>${esc(l.send)}</button></div>
+    ${st("chat")}${S.chat.length?`<div><button class="link" id="chatClear">${esc(l.clear)}</button></div>`:""}`;
+  for(const b of el.querySelectorAll("[data-chip]"))b.onclick=()=>sendChat(l.coachChips[+b.dataset.chip]);
+  $("chatSend").onclick=()=>sendChat($("chatIn").value);
+  $("chatIn").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat($("chatIn").value)}};
+  if($("chatClear"))$("chatClear").onclick=()=>{S.chat=[];persist();render()}}
+async function sendChat(text){const l=L();text=(text||"").trim();if(!text||ui.busy.chat)return;if(!gate())return;
+  const sample=await getSample();if(!sample){setStatus("chat",l.aiOff);return}
+  S.chat.push({role:"user",content:text});ui.busy.chat=true;ui.live="";ui.status.chat="";render();
+  const rules=`You are a warm, wise and practical manifestation & mindfulness coach inside the Niyet app. ${langRule()} Keep answers short (under 120 words), kind and concrete; you may suggest one of their sessions or an affirmation. You are not a therapist or doctor: if the person mentions self-harm, crisis or a medical problem, gently encourage contacting local emergency services, a doctor or a trusted person.
+Person profile: ${profileText()}
+Their sessions: ${JSON.stringify(S.plan.sessions.map(s=>s.title))}`;
+  try{const {text:ans}=await sample([{role:"user",content:rules},...S.chat.slice(-14)],{cache:false,onText:({text})=>{ui.live=text;const e=$("live");if(e)e.textContent=text}});S.chat.push({role:"assistant",content:ans})}
+  catch(e){if(e&&e.text)S.chat.push({role:"assistant",content:e.text});ui.status.chat=errText(e)}
+  S.chat=S.chat.slice(-30);while(S.chat.length&&S.chat[0].role!=="user")S.chat.shift();ui.busy.chat=false;persist();render()}
+
+/* ---------- JOURNAL ---------- */
+function renderJournal(el){const l=L(),m=S.jmode;
+  el.innerHTML=`<h1>${esc(l.tabs.journal)}</h1><div class="chips">${Object.keys(l.jModes).map(k=>`<button class="chip" data-mode="${k}" aria-pressed="${m===k}">${esc(l.jModes[k])}</button>`).join("")}</div>
+    <h3>${esc(l.moodQ)}</h3><div class="chips">${[1,2,3,4,5].map(v=>`<button class="chip" data-mood="${v}" aria-pressed="${ui.jMood===v}">${esc(l.o.mood[v])}</button>`).join("")}</div>
+    <label class="label" for="jText" style="margin-top:6px">${esc(l.jAsk[m])}</label><textarea id="jText" rows="5" placeholder="${esc(l.jPh[m])}">${esc(ui.jDraft||"")}</textarea>
+    <div class="row"><button class="primary" id="jSave">${esc(l.jSave)}</button><button class="ghost" id="jAi" ${ui.busy.j?"disabled":""}>${esc(ui.busy.j?l.thinking:"✦ "+l.jAi)}</button></div>
+    ${st("j")}<div class="reflect" id="jReflect" ${ui.reflect?"":"hidden"}>${esc(ui.reflect)}</div>
+    <ul class="list">${S.journal.slice().reverse().map(r=>`<li><span class="txt"><span class="meta">${esc(new Date(r.date).toLocaleDateString(S.lang))} · ${esc(l.jModes[r.mode]||"")}${r.mood?" · "+esc(l.o.mood[r.mood]):""}</span>\n${esc(r.text)}</span><button class="x" data-jdel="${r.id}" aria-label="${esc(l.del)}">×</button></li>`).join("")}</ul>`;
+  for(const b of el.querySelectorAll("[data-mode]"))b.onclick=()=>{S.jmode=b.dataset.mode;ui.reflect="";persist();render()};
+  for(const b of el.querySelectorAll("[data-mood]"))b.onclick=()=>{ui.jMood=+b.dataset.mood;render()};
+  $("jText").oninput=e=>ui.jDraft=e.target.value;
+  for(const b of el.querySelectorAll("[data-jdel]"))b.onclick=()=>{S.journal=S.journal.filter(x=>x.id!==b.dataset.jdel);persist();render()};
+  $("jSave").onclick=()=>{const v=(ui.jDraft||"").trim();if(!v){setStatus("j",l.empty);return}S.journal.push({id:uid(),date:Date.now(),mode:m,mood:ui.jMood,text:v});ui.jDraft="";ui.reflect="";persist();render()};
+  $("jAi").onclick=()=>{const v=(ui.jDraft||"").trim()||S.journal.at(-1)?.text||"";if(!v){setStatus("j",l.empty);return}
+    const kind={grat:"a gratitude entry",script:"a 'scripting' entry (written as if their dream already came true)",free:"a free journal entry"}[m];
+    ai("j",async sample=>{await sample(`A user of a manifestation app wrote ${kind}; mood today ${ui.jMood}/5. Profile: ${profileText()}
+${langRule()} Reply warmly and briefly (2-4 sentences): reflect what matters, connect it to their goals, suggest one small concrete action or one of these sessions: ${JSON.stringify(S.plan.sessions.map(s=>s.title))}. No lists, no emoji.
+Entry: """${v.slice(0,1500)}"""`,{cache:false,onText:({text})=>{ui.reflect=text;const r=$("jReflect");if(r){r.hidden=false;r.textContent=text}}})})}}
+
+/* ---------- BOARD ---------- */
+function renderBoard(el){const l=L();
+  el.innerHTML=`<h1>${esc(l.tabs.board)}</h1><p class="muted small">${esc(l.boardHint)}</p>
+    <div class="add"><div class="row"><label class="file"><input type="file" id="bFile" accept="image/*">${esc(l.boardFile)}</label>${ui.pendingImg?`<img class="preview" src="${ui.pendingImg}" alt="">`:""}</div>
+      <input type="text" id="bCap" placeholder="${esc(l.boardCap)}" value="${esc(ui.bCap||"")}" autocomplete="off"><div><button class="primary" id="bAdd">${esc(l.boardAdd)}</button></div>${st("board")}</div>
+    <div class="board">${S.board.map(it=>{const aff=it.aff&&(typeof it.aff==="string"?it.aff:it.aff[S.lang]);const b=ui.busy["b"+it.id];
+      return `<div class="tile ${it.cls||""}">${it.img?`<img src="${it.img}" alt="">`:""}<div class="tools"><button data-baff="${it.id}" ${b?"disabled":""}>✦ ${esc(b?l.thinking:l.boardAi)}</button><button data-bdel="${it.id}" aria-label="${esc(l.del)}">×</button></div>
+      <div class="cap">${it.example?`<span class="tag">${esc(l.example)}</span>`:""}<b>${esc(it.i18n?(it.i18n[S.lang]||it.i18n.ru):it.caption)}</b>${aff?`<em>${esc(aff)}</em>`:""}</div></div>`}).join("")}</div>`;
+  $("bCap").oninput=e=>ui.bCap=e.target.value;
+  $("bFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{ui.pendingImg=await resize(f);render()}catch(err){setStatus("board",l.err)}};
+  $("bAdd").onclick=()=>{const cap=(ui.bCap||"").trim();if(!cap){setStatus("board",l.needCap);return}
+    S.board.unshift({id:uid(),caption:cap,img:ui.pendingImg,cls:ui.pendingImg?"":"ex"+(1+S.board.length%3)});if(!persist()){S.board.shift();setStatus("board",l.full);return}ui.pendingImg=null;ui.bCap="";render()};
+  for(const b of el.querySelectorAll("[data-bdel]"))b.onclick=()=>{S.board=S.board.filter(x=>x.id!==b.dataset.bdel);persist();render()};
+  for(const b of el.querySelectorAll("[data-baff]"))b.onclick=()=>{const it=S.board.find(x=>x.id===b.dataset.baff),cap=it.i18n?it.i18n[S.lang]:it.caption;
+    ai("b"+it.id,async sample=>{const {text}=await sample(`Write ONE short affirmation (first person, present tense, as if already true, max 12 words) for this vision-board dream: "${cap.slice(0,300)}". ${langRule()} Reply with the affirmation only, no quotes.`,{modelTier:"quick",cache:false});
+      it.aff={[S.lang]:text.trim().replace(/^["«“]|["»”]$/g,"")};persist()},"board")}}
+function resize(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;
+  im.onload=()=>{const sc=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(file)})}
+
+/* ---------- MAIN RENDER ---------- */
+const ICONS={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+  practice:'<path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>',coach:'<path d="M4 5h16v11H9l-5 4Z"/>',
+  journal:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"/>',board:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z"/>'};
+function render(){const l=L();document.documentElement.lang=S.lang;
+  $("brand").innerHTML=`${logo("lgH",false)}<b>Niyet</b>`;
+  for(const b of document.querySelectorAll(".langs button"))b.setAttribute("aria-pressed",b.dataset.l===S.lang);
+  $("foot").textContent=l.foot;
+  const el=$("main");let inApp=false;
+  if(!S.profile||!S.loggedIn){if(S.profile&&ui.auth==="welcome")ui.auth="login";renderAuth(el)}
+  else if(!S.plan||ui.genBusy)renderQuiz(el);
+  else if(subState()==="none"&&!S.paywallSeen){el.innerHTML=paywallHTML(true);bindPaywall(el)}
+  else{inApp=true;({today:renderToday,practice:renderPractice,coach:renderCoach,journal:renderJournal,board:renderBoard}[S.tab]||renderToday)(el)}
+  $("avatar").hidden=!(S.profile&&S.loggedIn);if(S.profile)$("avatar").textContent=(S.profile.name[0]||"N").toUpperCase();$("avatar").setAttribute("aria-label",l.profH);
+  $("tabs").hidden=!inApp;$("adminBtn").hidden=!C.owner;
+  $("tabsIn").innerHTML=Object.keys(l.tabs).map(k=>`<button role="tab" data-t="${k}" aria-selected="${S.tab===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${esc(l.tabs[k])}</button>`).join("");
+  for(const b of $("tabsIn").querySelectorAll("button"))b.onclick=()=>{S.tab=b.dataset.t;persist();render();window.scrollTo(0,0)}}
+for(const b of document.querySelectorAll(".langs button"))b.onclick=()=>{S.lang=b.dataset.l;ui.status={};persist();render();if(ui.layer)renderLayer()};
+$("avatar").onclick=()=>openLayer("profile");$("adminBtn").onclick=()=>openLayer("admin");
+
+/* ---------- SPLASH ---------- */
+(function(){const sp=$("splash");sp.innerHTML=`${logo("lgS",true)}<div class="word">NIYET</div><div class="tag">${esc(L().tagline)}</div>`;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const hide=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),900)};
+  sp.addEventListener("click",hide);setTimeout(hide,reduce?900:3200)})();
+render();
+cloudInit();
+</script>
+
+<script>
+if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
