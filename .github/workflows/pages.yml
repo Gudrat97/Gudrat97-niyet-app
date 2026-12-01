@@ -1,4 +1,5 @@
 name: Сайт (GitHub Pages)
+# Публикует папку www на GitHub Pages при каждом изменении.
 
 on:
   push:
