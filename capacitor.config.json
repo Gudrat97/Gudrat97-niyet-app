@@ -1,0 +1,7 @@
+{
+  "appId": "app.niyet.meditation",
+  "appName": "Niyet",
+  "webDir": "www",
+  "backgroundColor": "#0F0B1C",
+  "android": { "allowMixedContent": false }
+}
